@@ -1381,7 +1381,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 .picker{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .pk-col{border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0;overflow:hidden}
 @media (min-width:760px){.picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-@media (max-width:759px){.picker{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:4px}.pk-col{flex:0 0 72%;min-width:170px;scroll-snap-align:start}}
+@media (max-width:759px){.picker{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible;padding-bottom:0}.pk-col{width:auto;min-width:0;flex:none;scroll-snap-align:none}.pk-scroll{max-height:150px}.pk-col--brand .pk-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-content:start}.pk-col--brand .pk-region{grid-column:1 / -1}}
 .pk-h{margin:0;padding:8px 10px;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:900;letter-spacing:.02em;color:#7A5A14;background:#F6F1E4}
 .pk-scroll{max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:4px}
 .pk-region{margin:4px 4px 2px;font-size:9.5px;font-weight:900;letter-spacing:.04em;color:var(--muted-2)}
@@ -1415,6 +1415,103 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 .audit-load-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
 .audit-load-bar i{display:block;height:100%;width:0;border-radius:99px;background:#C49A45;transition:width .7s ease}
 .audit-load-t{margin:10px 0 0;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#F2E6C8;text-align:center}
+
+/* ==========================================================================
+   시크릿 견적 · 2026-12-17 6차 (사용자 피드백 5건)
+   ① 모바일 4단계 피커를 위에서 아래로 세로 스택 (가로 스크롤 제거)
+   ② 히어로 오른쪽 카드를 월 예산 슬라이더 하나로
+   ③ 견적 요약에서 심사 자가진단으로 이동하는 버튼
+   ④ '최팀장이 속삭이는' · '최팀장이 슬쩍 귀띔하는' 제목 타이포
+   ⑤ 승인율 알아보기 버튼 펄스·빛 흐름
+   ========================================================================== */
+
+/* ---------- ① 고른 차 한 줄 (모바일에서도 항상 위에) ---------- */
+.pk-now{position:relative;margin:-2px 0 10px;padding:8px 10px 8px 12px;border-left:3px solid var(--gold);border-radius:3px;background:#F7F0DE;font-size:11.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em;color:#4A3A12}
+.pk-now::before{content:"지금 고른 차";display:inline-block;margin-right:7px;padding:1px 6px;border-radius:3px;background:var(--gold);font-size:9.5px;font-weight:900;letter-spacing:.02em;color:#171208;vertical-align:1px}
+@media (max-width:759px){
+  .pk-col{border-radius:8px}
+  .pk-h{padding:8px 10px;font-size:10.5px;letter-spacing:.03em}
+  .pk-item{padding:8px}
+  .pk-item--trim{padding:8px 9px}
+  .pk-scroll{padding:5px}
+  .deck-block--pick{padding-bottom:14px}
+}
+
+/* ---------- ② 첫 화면: 월 예산 슬라이더 카드 ---------- */
+.hero-truth{display:block;margin-top:16px;padding:10px 12px 11px;border:1px solid rgba(196,154,69,.30);border-radius:5px;background:rgba(196,154,69,.10);font-size:11.5px;line-height:1.68;letter-spacing:-.02em;color:#C9BC9C}
+.hero-truth b{display:block;margin-bottom:3px;font-size:13px;font-weight:900;letter-spacing:-.03em;color:#F2DCA6}
+.hero-budget .hf-h{margin-top:11px}
+.hf-h .hf-h-em{font-style:normal;padding:0 .05em;color:var(--gold);box-shadow:inset 0 -.30em 0 rgba(196,154,69,.20)}
+.hero-budget .hf-range-top{margin-top:18px}
+.hero-budget .hf-range-hint{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:12.5px}
+.hero-budget .hf-range-hint::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.hf-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none;overflow:visible}
+.hf-hit{min-height:58px;padding:9px 10px;justify-content:center;gap:2px;border-radius:6px}
+.hf-hit-name{font-size:12.5px;line-height:1.25}
+.hf-hit-brand{font-size:9.5px}
+.hf-hit-price{font-size:11.5px;letter-spacing:-.04em}
+.hf-hit.is-on{box-shadow:inset 0 0 0 1px var(--gold)}
+.hf-results-empty{padding:10px 11px;border:1px dashed rgba(196,154,69,.35);border-radius:6px}
+.hf-foot{margin:11px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.10);font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:-.01em;color:#7E8AA0}
+@media (min-width:760px){.hero-budget{padding:22px 22px 20px}}
+@media (min-width:900px){.hf-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- ③ 견적 요약: 광고 금액 경고 + 심사 이동 버튼 ---------- */
+.sum-truth{margin:11px 0 0;padding:9px 11px;border-left:3px solid var(--gold);border-radius:3px;background:rgba(196,154,69,.12);font-size:10.5px;line-height:1.68;letter-spacing:-.01em;color:#D8C9A6}
+.sum-truth b{display:block;margin-bottom:2px;font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:#F2DCA6}
+.sum-audit{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:12px;padding:0 16px;border:1.5px solid var(--gold);border-radius:8px;background:var(--gold);font-size:15px;font-weight:900;letter-spacing:-.035em;color:#171208;box-shadow:0 14px 28px -14px rgba(196,154,69,.9)}
+.sum-audit:hover{background:#D3AC5D;border-color:#D3AC5D}
+.sum-audit-i{flex:0 0 auto;width:8px;height:8px;margin-top:-2px;border-right:2.4px solid #171208;border-bottom:2.4px solid #171208;transform:rotate(-45deg)}
+@media (min-width:760px){.sum-audit{max-width:420px;min-height:52px;margin-left:auto;margin-right:auto}}
+
+/* ---------- ③-2 심사 자가진단: 견적 스튜디오 뒤 독립 구역 ---------- */
+.audit-sec{margin-top:32px}
+#heroAuditCard{scroll-margin-top:94px}
+.audit-sec .wrap{max-width:940px}
+.audit-sec .hero-audit{order:0;transition:box-shadow .3s ease}
+.audit-sec .hero-audit.is-cued{box-shadow:0 0 0 2px var(--gold),0 26px 58px rgba(0,0,0,.46)}
+.audit-veh{margin:12px 0 0;padding:9px 11px;border-left:3px solid var(--gold);border-radius:3px;background:rgba(196,154,69,.16);font-size:11.5px;font-weight:900;line-height:1.5;letter-spacing:-.02em;color:#F7F1DE;animation:vehIn .4s ease-out both}
+.audit-veh[hidden]{display:none}
+@keyframes vehIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media (min-width:760px){.audit-sec{margin-top:38px}}
+
+/* 모바일: 히어로 제목 바로 아래에 예산 카드를 붙인다 (제목 - 부제 - 안내 - 카드 - CTA - 지표) */
+@media (max-width:759px){
+  .hero-in{display:flex;flex-direction:column;gap:16px}
+  .hero-copy{display:contents}
+  .hero-copy>.eyebrow{order:1}
+  .hero-copy>.hero-h{order:2}
+  .hero-copy>.hero-sub{order:3}
+  .hero-copy>.hero-truth{order:4}
+  .hero-budget{order:5}
+  .hero-copy>.hero-ctas{order:6;margin-top:4px}
+  .hero-copy>.hero-facts{order:7;margin-top:4px}
+}
+
+/* ---------- ④ 두 제목: 크기·굵기 대비 + 골드 마커 ---------- */
+.hero-h{margin-top:14px}
+.hero-h .hero-lead{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:-.01em;color:#C9B283}
+.hero-h .hero-lead::before{content:"";flex:0 0 auto;width:24px;height:2px;border-radius:2px;background:var(--gold)}
+.hero-h .hero-big{margin-top:12px;font-size:34px;line-height:1.14;letter-spacing:-.055em;color:#fff}
+.hero-h .hero-big em.mark{position:relative;display:inline-block;padding:0 .06em;font-weight:900;color:#F2DCA6;box-shadow:none}
+.hero-h .hero-big em.mark::before{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.12em;height:.38em;border-radius:2px;background:rgba(196,154,69,.28)}
+.hero-h .hero-big em.mark::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:-.02em;height:3px;border-radius:3px;background:var(--gold)}
+@media (min-width:600px){.hero-h .hero-big{font-size:42px}}
+@media (min-width:900px){.hero-h .hero-big{font-size:52px}}
+
+.ha-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:12px;font-family:var(--font);font-size:0}
+.ha-h-k{display:inline-flex;align-items:center;height:27px;padding:0 11px;border:1px solid rgba(196,154,69,.62);border-radius:999px;background:rgba(196,154,69,.16);font-family:var(--font);font-size:11.5px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#F0D79B;white-space:nowrap}
+.ha-h-v{display:inline-block;padding:0 .06em;font-family:var(--serif);font-size:34px;font-weight:900;line-height:1.08;letter-spacing:-.05em;color:#fff;box-shadow:inset 0 -.30em 0 rgba(196,154,69,.32)}
+@media (min-width:600px){.ha-h-v{font-size:38px}}
+
+/* ---------- ⑤ 승인율 알아보기: 은은한 펄스 + 빛 흐름 + 화살표 ---------- */
+@keyframes auditPulse{0%,100%{box-shadow:0 0 0 0 rgba(196,154,69,.45),0 10px 22px -12px rgba(196,154,69,.85)}50%{box-shadow:0 0 0 9px rgba(196,154,69,0),0 10px 22px -12px rgba(196,154,69,.85)}}
+@keyframes auditSheen{0%{transform:translateX(-140%) skewX(-14deg)}48%,100%{transform:translateX(360%) skewX(-14deg)}}
+.audit-go{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 44px 0 18px;animation:auditPulse 2.6s ease-in-out infinite}
+.audit-go::before{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:26%;background:rgba(255,255,255,.46);transform:translateX(-140%) skewX(-14deg);animation:auditSheen 3.6s ease-in-out infinite}
+.audit-go::after{content:"";position:absolute;top:50%;right:19px;width:8px;height:8px;margin-top:-5px;border-right:2.5px solid #171208;border-bottom:2.5px solid #171208;transform:rotate(-45deg)}
+.audit-go:hover{background:#D3AC5D;border-color:#D3AC5D}
+@media (prefers-reduced-motion:reduce){.audit-go{animation:none}.audit-go::before{display:none}}
 </style>
 </head>
 <body>
@@ -1440,6 +1537,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       <p class="eyebrow">최팀장이 속삭이는 · 연락처 요구 0건</p>
       <h1 class="hero-h"><span class="hero-lead">우리 둘만의 시크릿</span><span class="hero-big"><em class="mark">최팀장이 속삭이는</em><br>블로그 속 시크릿 견적.</span></h1>
       <p class="hero-sub">블로그에 오신 분하고만 나누는 몰래 보는 견적. 연락처 없이 10초면 내 차의 진짜 월 납입료를 살짝 엿보고, 전화는 당신이 누를 때만 울립니다. 트림·옵션도 직접 골라보세요.</p>
+      <p class="hero-truth"><b>인터넷 광고 금액에 속지 마세요</b>보증금·선납금 조건을 숨긴 낚시 견적 대신, 실제 조건 그대로 보여 드립니다.</p>
       <div class="hero-ctas">
         <a class="hero-cta" href="#calc">견적 스튜디오 열기<span class="hero-cta-i" aria-hidden="true"></span></a>
         <a class="hero-kakao" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>
@@ -1450,120 +1548,19 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
         <li><b>10초</b><span>284차종 계산</span></li>
       </ul>
     </div>
-    <div class="hero-finder" id="heroFinder" aria-labelledby="heroFindH">
+    <div class="hero-finder hero-budget" id="heroFinder" aria-labelledby="heroFindH">
       <p class="hf-k">SECRET QUOTE · 1:1 비공개 견적</p>
-      <h2 class="hf-h" id="heroFindH">차량 바로 찾기</h2>
-      <p class="hf-sub">차종을 치거나 월 예산만 정하면 그 차의 조건 견적이 바로 올라옵니다</p>
-      <div class="hf-tabs" role="tablist" aria-label="차량 찾기 방식">
-        <button type="button" class="hf-tab" role="tab" id="hfTabFind" data-hftab="find" aria-selected="true" aria-controls="hfPanelFind">차종 검색</button>
-        <button type="button" class="hf-tab" role="tab" id="hfTabBudget" data-hftab="budget" aria-selected="false" aria-controls="hfPanelBudget" tabindex="-1">월 예산으로 찾기</button>
+      <h2 class="hf-h" id="heroFindH">월 예산으로 <em class="hf-h-em">차 찾기</em></h2>
+      <p class="hf-sub">월 예산만 정하면 그 안에서 탈 수 있는 차를 골라 바로 올려 드립니다</p>
+      <div class="hf-range-top">
+        <label class="hf-range-k" for="hfBudget">월 예산</label>
+        <output class="hf-range-v" id="hfBudgetOut" for="hfBudget">60만원 이하</output>
       </div>
-      <div class="hf-panel" id="hfPanelFind" role="tabpanel" aria-labelledby="hfTabFind">
-        <div class="finder-form">
-          <label class="sr-only" for="finderInput">차종 또는 브랜드 검색</label>
-          <input class="finder-input" id="finderInput" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="차종·브랜드 검색 (예: 그랜저)">
-          <button type="button" class="btn btn--solid finder-go" id="finderGo">찾기</button>
-        </div>
-        <div class="finder-hits" id="finderHits" hidden></div>
-        <p class="finder-empty" id="finderEmpty" hidden>일치하는 차종이 없습니다. 브랜드 이름으로 다시 찾아보시거나 아래 인기 차종에서 골라 주세요.</p>
-        <div class="finder-chips" role="group" aria-label="인기 차종 바로 찾기">
-          <button type="button" class="fchip" data-find="avante">아반떼</button>
-          <button type="button" class="fchip" data-find="grandeur">그랜저</button>
-          <button type="button" class="fchip" data-find="sorento">쏘렌토</button>
-          <button type="button" class="fchip" data-find="carnival">카니발</button>
-          <button type="button" class="fchip" data-find="g80">G80</button>
-          <button type="button" class="fchip" data-find="e200">E 200</button>
-        </div>
-      </div>
-      <div class="hf-panel" id="hfPanelBudget" role="tabpanel" aria-labelledby="hfTabBudget" hidden>
-        <div class="hf-range-top">
-          <label class="hf-range-k" for="hfBudget">월 예산</label>
-          <output class="hf-range-v" id="hfBudgetOut" for="hfBudget">60만원 이하</output>
-        </div>
-        <input class="hf-range" id="hfBudget" type="range" min="300000" max="1500000" step="50000" value="600000" aria-describedby="hfBudgetHint">
-        <div class="hf-range-scale" aria-hidden="true"><span>30만원</span><span>90만원</span><span>150만원</span></div>
-        <p class="hf-range-hint" id="hfBudgetHint">현재 조건 월 60만원 이하 8대 가능</p>
-        <div class="hf-results" id="hfResults"></div>
-      </div>
-    </div>
-    <!-- 심사 자가진단: 찾기 카드 안 탭이 아니라 히어로 안의 독립 카드 (2026-12-15 8차) -->
-    <div class="hero-audit" id="heroAuditCard" aria-labelledby="heroAuditH">
-      <div class="ha-head">
-        <p class="ha-k">SECRET CHECK · 신용조회 기록 없음</p>
-        <h2 class="ha-h" id="heroAuditH">최팀장이 슬쩍 귀띔하는 승인율</h2>
-        <ul class="ha-points">
-          <li>신용조회 0건</li>
-          <li>눌러야만 보여 주는 승인율</li>
-          <li>저신용·법인도 루트가 따로</li>
-        </ul>
-        <p class="ha-sub">점수·소득·고용 형태만 슬쩍 알려주시면, 최팀장이 몰래 승인 가능성을 짚어 드립니다. 신용조회 기록은 남지 않습니다.</p>
-      </div>
-      <div class="ha-body">
-        <div class="hf-panel ha-panel" id="hfPanelAudit">
-          <div class="hf-audit-block ha-score">
-            <div class="hf-range-top">
-              <label class="hf-range-k" for="auditScore">신용점수</label>
-              <output class="hf-range-v" id="auditScoreOut" for="auditScore">750점</output>
-            </div>
-            <div class="audit-score-row">
-              <input class="hf-range" id="auditScore" type="range" min="100" max="1000" step="10" value="750" aria-describedby="auditScoreHint">
-              <div class="audit-num-box">
-                <label class="sr-only" for="auditScoreNum">신용점수 직접 입력</label>
-                <input class="audit-num" id="auditScoreNum" type="number" inputmode="numeric" min="100" max="1000" step="10" value="750" aria-describedby="auditScoreHint">
-                <span class="audit-num-u" aria-hidden="true">점</span>
-              </div>
-            </div>
-            <div class="hf-range-scale" aria-hidden="true"><span>100점</span><span>550점</span><span>1000점</span></div>
-            <p class="hf-audit-hint" id="auditScoreHint">NICE·KCB 신용점수 기준 100~1000점 · 대충 아는 점수를 직접 적어도 됩니다</p>
-          </div>
-        <div class="hf-audit-block">
-          <p class="hf-range-k" id="auditIncomeK">소득 수준</p>
-          <div class="audit-pills" role="group" aria-labelledby="auditIncomeK">
-            <button type="button" class="audit-pill" id="auditIncLow" data-audit-income="low" aria-pressed="false">300만원 미만</button>
-            <button type="button" class="audit-pill" id="auditIncMid" data-audit-income="mid" aria-pressed="true">300~500만원</button>
-            <button type="button" class="audit-pill" id="auditIncHigh" data-audit-income="high" aria-pressed="false">500만원 이상</button>
-            <button type="button" class="audit-pill" id="auditIncNone" data-audit-income="none" aria-pressed="false">무소득·기타</button>
-          </div>
-        </div>
-        <div class="hf-audit-block">
-          <p class="hf-range-k" id="auditEmpK">고용·사업자 형태</p>
-          <div class="audit-pills" role="group" aria-labelledby="auditEmpK">
-            <button type="button" class="audit-pill" id="auditEmpIns" data-audit-emp="insured" aria-pressed="true">4대보험 가입</button>
-            <button type="button" class="audit-pill" id="auditEmpBiz" data-audit-emp="biz" aria-pressed="false">개인사업자(1년+)</button>
-            <button type="button" class="audit-pill" id="auditEmpCorp" data-audit-emp="corp" aria-pressed="false">법인사업자</button>
-            <button type="button" class="audit-pill" id="auditEmpNone" data-audit-emp="none" aria-pressed="false">미가입</button>
-          </div>
-          <p class="hf-audit-hint" id="auditEmpHint">재직·4대보험 납부 이력으로 소득을 확인합니다</p>
-        </div>
-        <button type="button" class="audit-go" data-audit-go="1">승인율 알아보기</button>
-        <div class="audit-load" id="auditLoad" hidden role="status" aria-live="polite">
-          <div class="audit-load-bar"><i id="auditLoadBar"></i></div>
-          <p class="audit-load-t" id="auditLoadText">신용점수·소득 조건 살펴보는 중...</p>
-        </div>
-        <div class="hf-audit-res" id="auditRes" hidden>
-          <p class="audit-disc">예시 안내용 참고 시뮬레이션 · 실제 승인 여부는 기대출·연체 이력·차종에 따라 달라지며 신용조회 기록은 남지 않습니다.</p>
-          <div class="audit-figs" id="auditFigs" role="status"></div>
-          <div class="audit-tip" id="auditTip" hidden>
-            <p class="audit-tip-t" id="auditTipText"></p>
-            <a class="audit-cta audit-cta--hot" id="auditCtaLow" data-audit-kakao="1" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer" hidden>1:1 비공개 심사 문의하기</a>
-          </div>
-          <p class="audit-cap-h">주요 캐피탈별 예시 참고 확률 <em class="audit-tag">(예시 안내)</em></p>
-          <ul class="audit-caps" id="auditCaps"></ul>
-          <p class="audit-note">캐피탈별 확률은 예시 안내용 참고값입니다. 실제 심사 기준과 금리는 캐피탈사 정책에 따라 달라집니다.</p>
-          <a class="audit-cta" id="auditCta" data-audit-kakao="1" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer">이 조건으로 1:1 비공개 심사 상담</a>
-          <div class="audit-inq" id="auditInq" hidden>
-            <p class="audit-inq-k">문의에 함께 전달되는 자가진단 조건</p>
-            <pre class="audit-inq-t" id="auditInqText"></pre>
-            <div class="audit-inq-btns">
-              <button type="button" class="audit-inq-b" data-audit-copy="1">조건 복사하기</button>
-              <a class="audit-inq-b audit-inq-b--gold" data-audit-chat="1" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer">오픈채팅 열기</a>
-              <a class="audit-inq-b" data-sms-send="1" href="sms:01077260496?&amp;body=">문자로 바로 보내기</a>
-            </div>
-          </div>
-          <p class="audit-safe">입력한 조건만으로 계산한 예시입니다. 상담을 직접 요청하기 전까지 연락처·개인정보는 전달되지 않습니다.</p>
-        </div>
-        </div>
-      </div>
+      <input class="hf-range" id="hfBudget" type="range" min="300000" max="1500000" step="50000" value="600000" aria-describedby="hfBudgetHint">
+      <div class="hf-range-scale" aria-hidden="true"><span>30만원</span><span>90만원</span><span>150만원</span></div>
+      <p class="hf-range-hint" id="hfBudgetHint">현재 조건 월 60만원 이하 8대 가능</p>
+      <div class="hf-results" id="hfResults" role="group" aria-label="월 예산 추천 차종"></div>
+      <p class="hf-foot">차를 누르면 아래 01 차량 선택에 그 차가 그대로 올라갑니다</p>
     </div>
   </div>
 </section>
@@ -1630,7 +1627,9 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
           <span class="sum-live"><i aria-hidden="true"></i>실시간 계산</span>
         </div>
         <div class="sum-body" id="sumBody"></div>
+        <p class="sum-truth"><b>인터넷 광고 금액에 속지 마세요</b>보증금·선납금 조건을 숨긴 낚시 견적 대신, 실제 조건 그대로 계산해 올립니다. 상담할 때도 이 금액 그대로 이야기합니다.</p>
         <div class="sum-vs" id="sumVs" hidden></div>
+        <button type="button" class="sum-audit" id="sumAuditGo" data-audit-jump="1">이 차량으로 승인율 확인하기<span class="sum-audit-i" aria-hidden="true"></span></button>
         <div class="sum-acts">
           <div class="sum-cta">
             <button type="button" class="btn btn--gold" data-quote-open="1" aria-haspopup="dialog" aria-controls="quoteSheetModal">견적서 한눈에 보기</button>
@@ -1656,6 +1655,91 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
         <div class="copy-box" id="copyFallback" hidden></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec audit-sec" aria-labelledby="heroAuditH">
+  <div class="wrap">
+    <!-- 심사 자가진단: 2026-12-17 순서 개편으로 견적 스튜디오(#calc) 뒤 독립 구역으로 옮겼다 -->
+      <div class="hero-audit" id="heroAuditCard" aria-labelledby="heroAuditH">
+        <div class="ha-head">
+          <p class="ha-k">SECRET CHECK · 신용조회 기록 없음</p>
+          <p class="audit-veh" id="auditVehicle" hidden></p>
+          <h2 class="ha-h" id="heroAuditH"><span class="ha-h-k">최팀장이 슬쩍 귀띔하는</span><span class="ha-h-v">승인율</span></h2>
+          <ul class="ha-points">
+            <li>신용조회 0건</li>
+            <li>눌러야만 보여 주는 승인율</li>
+            <li>저신용·법인도 루트가 따로</li>
+          </ul>
+          <p class="ha-sub">점수·소득·고용 형태만 슬쩍 알려주시면, 최팀장이 몰래 승인 가능성을 짚어 드립니다. 신용조회 기록은 남지 않습니다.</p>
+        </div>
+        <div class="ha-body">
+          <div class="hf-panel ha-panel" id="hfPanelAudit">
+            <div class="hf-audit-block ha-score">
+              <div class="hf-range-top">
+                <label class="hf-range-k" for="auditScore">신용점수</label>
+                <output class="hf-range-v" id="auditScoreOut" for="auditScore">750점</output>
+              </div>
+              <div class="audit-score-row">
+                <input class="hf-range" id="auditScore" type="range" min="100" max="1000" step="10" value="750" aria-describedby="auditScoreHint">
+                <div class="audit-num-box">
+                  <label class="sr-only" for="auditScoreNum">신용점수 직접 입력</label>
+                  <input class="audit-num" id="auditScoreNum" type="number" inputmode="numeric" min="100" max="1000" step="10" value="750" aria-describedby="auditScoreHint">
+                  <span class="audit-num-u" aria-hidden="true">점</span>
+                </div>
+              </div>
+              <div class="hf-range-scale" aria-hidden="true"><span>100점</span><span>550점</span><span>1000점</span></div>
+              <p class="hf-audit-hint" id="auditScoreHint">NICE·KCB 신용점수 기준 100~1000점 · 대충 아는 점수를 직접 적어도 됩니다</p>
+            </div>
+          <div class="hf-audit-block">
+            <p class="hf-range-k" id="auditIncomeK">소득 수준</p>
+            <div class="audit-pills" role="group" aria-labelledby="auditIncomeK">
+              <button type="button" class="audit-pill" id="auditIncLow" data-audit-income="low" aria-pressed="false">300만원 미만</button>
+              <button type="button" class="audit-pill" id="auditIncMid" data-audit-income="mid" aria-pressed="true">300~500만원</button>
+              <button type="button" class="audit-pill" id="auditIncHigh" data-audit-income="high" aria-pressed="false">500만원 이상</button>
+              <button type="button" class="audit-pill" id="auditIncNone" data-audit-income="none" aria-pressed="false">무소득·기타</button>
+            </div>
+          </div>
+          <div class="hf-audit-block">
+            <p class="hf-range-k" id="auditEmpK">고용·사업자 형태</p>
+            <div class="audit-pills" role="group" aria-labelledby="auditEmpK">
+              <button type="button" class="audit-pill" id="auditEmpIns" data-audit-emp="insured" aria-pressed="true">4대보험 가입</button>
+              <button type="button" class="audit-pill" id="auditEmpBiz" data-audit-emp="biz" aria-pressed="false">개인사업자(1년+)</button>
+              <button type="button" class="audit-pill" id="auditEmpCorp" data-audit-emp="corp" aria-pressed="false">법인사업자</button>
+              <button type="button" class="audit-pill" id="auditEmpNone" data-audit-emp="none" aria-pressed="false">미가입</button>
+            </div>
+            <p class="hf-audit-hint" id="auditEmpHint">재직·4대보험 납부 이력으로 소득을 확인합니다</p>
+          </div>
+          <button type="button" class="audit-go" data-audit-go="1">승인율 알아보기</button>
+          <div class="audit-load" id="auditLoad" hidden role="status" aria-live="polite">
+            <div class="audit-load-bar"><i id="auditLoadBar"></i></div>
+            <p class="audit-load-t" id="auditLoadText">신용점수·소득 조건 살펴보는 중...</p>
+          </div>
+          <div class="hf-audit-res" id="auditRes" hidden>
+            <p class="audit-disc">예시 안내용 참고 시뮬레이션 · 실제 승인 여부는 기대출·연체 이력·차종에 따라 달라지며 신용조회 기록은 남지 않습니다.</p>
+            <div class="audit-figs" id="auditFigs" role="status"></div>
+            <div class="audit-tip" id="auditTip" hidden>
+              <p class="audit-tip-t" id="auditTipText"></p>
+              <a class="audit-cta audit-cta--hot" id="auditCtaLow" data-audit-kakao="1" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer" hidden>1:1 비공개 심사 문의하기</a>
+            </div>
+            <p class="audit-cap-h">주요 캐피탈별 예시 참고 확률 <em class="audit-tag">(예시 안내)</em></p>
+            <ul class="audit-caps" id="auditCaps"></ul>
+            <p class="audit-note">캐피탈별 확률은 예시 안내용 참고값입니다. 실제 심사 기준과 금리는 캐피탈사 정책에 따라 달라집니다.</p>
+            <a class="audit-cta" id="auditCta" data-audit-kakao="1" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer">이 조건으로 1:1 비공개 심사 상담</a>
+            <div class="audit-inq" id="auditInq" hidden>
+              <p class="audit-inq-k">문의에 함께 전달되는 자가진단 조건</p>
+              <pre class="audit-inq-t" id="auditInqText"></pre>
+              <div class="audit-inq-btns">
+                <button type="button" class="audit-inq-b" data-audit-copy="1">조건 복사하기</button>
+                <a class="audit-inq-b audit-inq-b--gold" data-audit-chat="1" href="https://open.kakao.com/o/s3A0zkXi" target="_blank" rel="noopener noreferrer">오픈채팅 열기</a>
+                <a class="audit-inq-b" data-sms-send="1" href="sms:01077260496?&amp;body=">문자로 바로 보내기</a>
+              </div>
+            </div>
+            <p class="audit-safe">입력한 조건만으로 계산한 예시입니다. 상담을 직접 요청하기 전까지 연락처·개인정보는 전달되지 않습니다.</p>
+          </div>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -3406,7 +3490,6 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     renderHeroBudget();
     renderRival();
     syncContactLinks();
-    markFindChips();
   }
 
   function scrollToSummary() {
@@ -3454,125 +3537,20 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     delete state.opts[first.id];
   }
 
-  /* 비교 담은 차를 쇼룸 위 막대로 보여준다. */
-  /* ---------------- 첫 화면 차량 찾기 ---------------- */
-
-  var elFindInput = document.getElementById('finderInput');
-  var elFindHits = document.getElementById('finderHits');
-  var elFindEmpty = document.getElementById('finderEmpty');
-
-  function findKey(v) {
-    return String(v === null || v === undefined ? '' : v).toLowerCase().replace(/[\s-]+/g, '');
-  }
-
-  function findMatches(q) {
-    var key = findKey(q);
-    if (!key) return [];
-    var hits = MODELS.filter(function (m) {
-      return findKey(m.brand + m.name + m.id).indexOf(key) > -1;
-    });
-    return hits.slice(0, 6);
-  }
-
-  function closeFindHits() {
-    if (elFindHits) { elFindHits.hidden = true; elFindHits.innerHTML = ''; }
-    if (elFindEmpty) elFindEmpty.hidden = true;
-  }
-
-  function renderFindHits() {
-    if (!elFindHits || !elFindEmpty) return;
-    var q = elFindInput ? elFindInput.value : '';
-    if (!findKey(q)) { closeFindHits(); return; }
-    var list = findMatches(q);
-    if (!list.length) {
-      elFindHits.hidden = true;
-      elFindHits.innerHTML = '';
-      elFindEmpty.hidden = false;
-      return;
-    }
-    elFindEmpty.hidden = true;
-    elFindHits.innerHTML = list.map(function (m) {
-      return '<button type="button" class="find-hit" data-find="' + esc(m.id) + '">' +
-        '<span class="find-hit-name">' + esc(m.name) + '</span>' +
-        '<span class="find-hit-brand">' + esc(m.brand) + '</span>' +
-        '<span class="find-hit-price">' + manShort(pick(m).monthly) + '만원</span>' +
-      '</button>';
-    }).join('');
-    elFindHits.hidden = false;
-  }
-
-  function markFindChips() {
-    var chips = document.querySelectorAll('.fchip');
-    for (var i = 0; i < chips.length; i++) {
-      var on = !!state.sel && chips[i].getAttribute('data-find') === state.sel;
-      if (on) chips[i].classList.add('is-on');
-      else chips[i].classList.remove('is-on');
-    }
-  }
-
-  /* 찾은 차량을 견적에 바로 올리고 요약으로 이동한다. */
-  /* 찾은 차량을 조건 견적으로 올린다. */
-  function applyFind(id) {
-    var m = model(id);
-    if (!m) return;
-    state.sel = id;
-    state.trims[id] = defaultTrimKey(m);
-    delete state.opts[id];
-    noteCondition({ id: state.sel, product: state.product, term: state.term, method: state.method, rate: state.rate });
-    if (elFindInput) elFindInput.value = m.name;
-    closeFindHits();
-    saveSession();
-    render();
-    scrollToCond();
-    pulseTicket();
-    flashCopy(m.brand + ' ' + m.name + ' 견적을 올렸습니다. 아래 1~4단계에서 라인업·트림·옵션을 고르세요.', 'info');
-  }
-
-  if (elFindInput) {
-    elFindInput.addEventListener('input', renderFindHits);
-    elFindInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        var list = findMatches(elFindInput.value);
-        if (list.length) applyFind(list[0].id);
-        else renderFindHits();
-      } else if (e.key === 'Escape') {
-        closeFindHits();
-      }
-    });
-  }
-
-  var elFindGo = document.getElementById('finderGo');
-  if (elFindGo) {
-    elFindGo.addEventListener('click', function () {
-      var q = elFindInput ? elFindInput.value : '';
-      var list = findMatches(q);
-      if (list.length) { applyFind(list[0].id); return; }
-      if (!findKey(q)) {
-        flashCopy('찾으시는 차종이나 브랜드를 입력하거나, 아래 인기 차종에서 골라 주세요.', 'info');
-        if (elFindInput && elFindInput.focus) elFindInput.focus();
-        return;
-      }
-      if (elFindEmpty) elFindEmpty.hidden = false;
-      flashCopy('일치하는 차종이 없습니다. 브랜드 이름으로 다시 찾아보세요.', 'warning');
-    });
-  }
-
   /* ---------------- 상호작용 ---------------- */
 
   document.addEventListener('click', function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
 
-    var hfTabBtn = target.closest('[data-hftab]');
-    if (hfTabBtn) {
-      setHfTab(hfTabBtn.getAttribute('data-hftab'));
-      return;
-    }
-
     var hfHit = target.closest('[data-hbud]');
     if (hfHit) {
       pickCar(hfHit.getAttribute('data-hbud'));
+      return;
+    }
+
+    if (target.closest('[data-audit-jump]')) {
+      jumpToAudit();
       return;
     }
 
@@ -3602,12 +3580,6 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     var rivalBtn = target.closest('[data-rival-open]');
     if (rivalBtn) {
       setRivalOpen(!(elRivalToggle && elRivalToggle.getAttribute('aria-expanded') === 'true'));
-      return;
-    }
-
-    var findBtn = target.closest('[data-find]');
-    if (findBtn) {
-      applyFind(findBtn.getAttribute('data-find'));
       return;
     }
 
@@ -3719,11 +3691,28 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     }
     h += '</div></div>';
     elPicker.innerHTML = h;
+    revealPickerSelection();
     renderPickerOpts(m);
     if (elPickNow) {
       elPickNow.textContent = m
         ? (m.brand + ' · ' + m.name + ' · ' + (m.lineups[li] ? m.lineups[li].name : '') + ' · ' + tname)
         : '브랜드 > 모델 > 라인업 > 트림 순서로 고르면 됩니다';
+    }
+  }
+
+  /* 모바일처럼 단계별 창이 짧을 때, 방금 고른 항목이 창 밖으로 밀려나 있으면 그 줄로 스크롤을 맞춘다.
+     페이지 자체는 움직이지 않고 각 단계 상자 안에서만 움직인다. */
+  function revealPickerSelection() {
+    if (!elPicker || !elPicker.querySelectorAll) return;
+    var cols = elPicker.querySelectorAll('.pk-scroll');
+    for (var i = 0; i < cols.length; i++) {
+      var box = cols[i];
+      var on = box.querySelector ? box.querySelector('.pk-item.is-on') : null;
+      if (!on || typeof on.offsetTop !== 'number' || !box.clientHeight) continue;
+      var top = on.offsetTop - box.offsetTop;
+      if (top < box.scrollTop || top + on.offsetHeight > box.scrollTop + box.clientHeight) {
+        box.scrollTop = Math.max(0, top - 6);
+      }
     }
   }
 
@@ -4279,36 +4268,10 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     phoneEl.value = phone.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
   });
 
-  /* 첫 화면 찾기 탭도 화살표·Home·End 키로 옮길 수 있다. */
-  document.addEventListener('keydown', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var tab = t.closest('[data-hftab]');
-    if (!tab) return;
-    var cur = HF_TABS.indexOf(tab.getAttribute('data-hftab'));
-    if (cur < 0) return;
-    var next = -1;
-    if (e.key === 'ArrowRight') next = (cur + 1) % HF_TABS.length;
-    else if (e.key === 'ArrowLeft') next = (cur + HF_TABS.length - 1) % HF_TABS.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = HF_TABS.length - 1;
-    if (next < 0) return;
-    if (e.preventDefault) e.preventDefault();
-    setHfTab(HF_TABS[next]);
-    for (var i = 0; i < HF_TABS.length; i++) {
-      if (HF_TABS[i] === HF_TABS[next]) {
-        var focusBtn = document.getElementById(HF_TAB_IDS[HF_TABS[i]]);
-        if (focusBtn && focusBtn.focus) focusBtn.focus();
-      }
-    }
-  });
-
   /* 표의 금액을 눌러 계산기에 올리면 접힌 표는 접어 두어 화면이 길어지지 않게 한다. */
   /* ================= 3대 필살기 (2026-12-15 4차) ================= */
 
   var elSumVs = document.getElementById('sumVs');
-  var elHfPanelFind = document.getElementById('hfPanelFind');
-  var elHfPanelBudget = document.getElementById('hfPanelBudget');
   var elHfPanelAudit = document.getElementById('hfPanelAudit');
   var elHfBudget = document.getElementById('hfBudget');
   var elHfBudgetOut = document.getElementById('hfBudgetOut');
@@ -4376,30 +4339,12 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     flashCopy(state.product + ' 조건으로 바꿨습니다. 트림·기간·초기 비용은 그대로입니다.', 'info', 2600);
   }
 
-  /* ---------- ② 월 예산으로 찾기 ---------- */
+  /* ---------- ② 히어로 월 예산 슬라이더: 예산 안에서 고를 만한 차 3~4대 ---------- */
 
-  var HF_TABS = ['find', 'budget'];
-  var HF_TAB_IDS = { find: 'hfTabFind', budget: 'hfTabBudget' };
   var HF_MIN = 300000;
   var HF_MAX = 1500000;
   var HF_STEP = 50000;
   var HF_DEFAULT = 600000;
-  var hfTab = 'find';
-
-  function setHfTab(key) {
-    if (HF_TABS.indexOf(key) < 0) return;
-    hfTab = key;
-    for (var i = 0; i < HF_TABS.length; i++) {
-      var btn = document.getElementById(HF_TAB_IDS[HF_TABS[i]]);
-      if (!btn) continue;
-      var on = HF_TABS[i] === key;
-      btn.setAttribute('aria-selected', on ? 'true' : 'false');
-      btn.setAttribute('tabindex', on ? '0' : '-1');
-    }
-    if (elHfPanelFind) elHfPanelFind.hidden = key !== 'find';
-    if (elHfPanelBudget) elHfPanelBudget.hidden = key !== 'budget';
-    if (key === 'budget') renderHeroBudget();
-  }
 
   function hfBudgetWon() {
     var raw = elHfBudget ? Number(elHfBudget.value) : NaN;
@@ -4408,31 +4353,76 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     return Math.min(HF_MAX, Math.max(HF_MIN, raw));
   }
 
-  /* 지금 계약 조건(상품·기간·초기 비용)으로 계산한 월 납입료가 예산 이하인 차만 남긴다. */
+  /* 지금 계약 조건으로 계산한 월 납입료가 예산 이하인 차 중에서, 예산에 가장 가깝게(비싼 순)
+     올라오는 차를 브랜드가 겹치지 않게 4대까지 고른다. 예산을 꽉 채우는 차가 먼저 보인다. */
+  function hfRecommend(cap) {
+    var hits = [];
+    MODELS.forEach(function (m) {
+      var v = pick(m).monthly;
+      if (v > 0 && v <= cap) hits.push({ id: m.id, name: m.name, brand: m.brand, monthly: v });
+    });
+    hits.sort(function (a, b) { return b.monthly - a.monthly; });
+    var out = [], seen = {};
+    hits.forEach(function (h) {
+      if (out.length >= 4 || seen[h.brand]) return;
+      seen[h.brand] = 1;
+      out.push(h);
+    });
+    if (out.length < 3) {
+      hits.forEach(function (h) {
+        if (out.length >= 4 || out.indexOf(h) > -1) return;
+        out.push(h);
+      });
+    }
+    return { total: hits.length, list: out };
+  }
+
   function renderHeroBudget() {
     var cap = hfBudgetWon();
     var capMan = Math.round(cap / 10000);
     if (elHfBudgetOut) elHfBudgetOut.textContent = capMan + '만원 이하';
-    var hits = [];
-    MODELS.forEach(function (m) {
-      var v = pick(m).monthly;
-      if (v <= cap) hits.push({ id: m.id, name: m.name, brand: m.brand, monthly: v });
-    });
-    hits.sort(function (a, b) { return a.monthly - b.monthly; });
-    if (elHfHint) elHfHint.textContent = '현재 조건 월 ' + capMan + '만원 이하 ' + hits.length + '대 가능';
+    var r = hfRecommend(cap);
+    if (elHfHint) {
+      elHfHint.textContent = r.total
+        ? '현재 조건 월 ' + capMan + '만원 이하 ' + r.total + '대 중 ' + r.list.length + '대 추천'
+        : '현재 조건에서 월 ' + capMan + '만원 이하로 나오는 차가 없습니다';
+    }
     if (!elHfResults) return;
-    if (!hits.length) {
+    if (!r.list.length) {
       elHfResults.innerHTML = '<p class="hf-results-empty">지금 조건에서 월 ' + capMan + '만원 이하로 나오는 차종이 없습니다. 예산을 한 단계 올려 보세요.</p>';
       return;
     }
-    elHfResults.innerHTML = hits.map(function (r) {
-      var on = state.sel === r.id;
-      return '<button type="button" class="hf-hit' + (on ? ' is-on' : '') + '" data-hbud="' + esc(r.id) + '">' +
-        '<span class="hf-hit-name">' + esc(r.name) + '</span>' +
-        '<span class="hf-hit-brand">' + esc(r.brand) + '</span>' +
-        '<span class="hf-hit-price">월 ' + won(r.monthly) + '</span>' +
+    elHfResults.innerHTML = r.list.map(function (h) {
+      var on = state.sel === h.id;
+      return '<button type="button" class="hf-hit' + (on ? ' is-on' : '') + '" data-hbud="' + esc(h.id) + '">' +
+        '<span class="hf-hit-name">' + esc(h.name) + '</span>' +
+        '<span class="hf-hit-brand">' + esc(h.brand) + '</span>' +
+        '<span class="hf-hit-price">월 ' + won(h.monthly) + '</span>' +
       '</button>';
     }).join('');
+  }
+
+  /* ---------- ②-2 견적 요약에서 심사 자가진단으로 (이 차량으로 승인율 확인하기) ---------- */
+
+  function showAuditVehicle() {
+    var m = state.sel ? model(state.sel) : null;
+    var box = document.getElementById('auditVehicle');
+    if (!m || !box) return false;
+    var p = pick(m);
+    box.textContent = '확인 중인 차량: ' + m.brand + ' ' + m.name + ' ' + p.trim.name + ' · 월 ' + won(p.monthly);
+    box.hidden = false;
+    return true;
+  }
+
+  function jumpToAudit() {
+    showAuditVehicle();
+    var card = document.getElementById('heroAuditCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (card && card.classList) {
+      card.classList.remove('is-cued');
+      card.classList.add('is-cued');
+      window.setTimeout(function () { card.classList.remove('is-cued'); }, 2400);
+    }
   }
 
   /* ---------- ③ 심사 자가진단: 입력한 조건만으로 보는 예시 승인율 ---------- */
@@ -4517,18 +4507,20 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     return out;
   }
 
-  /* 1~1000점을 10개 구간으로 촘촘히 나눈 구간별 코멘트. 점수가 높은 구간은 확신 있는 톤으로. */
+  /* 1~1000점을 10개 구간으로 촘촘히 나눈 구간별 코멘트.
+     어느 구간이 나와도 '저신용 전문 · 최저가 전문 최팀장에게 편하게 문의해 보세요'가
+     그 구간의 상황에 맞는 말로 자연스럽게 한 번은 나오게 쓴다. */
   var AUDIT_BANDS = [
-    { min: 950, tip: '와, 이 정도면 최상위 우량 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증·최저금리 우대를 바로 노려볼 수 있으니, 마음에 드는 트림과 옵션으로 견적을 마무리해 보세요.' },
-    { min: 900, tip: '매우 좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 주요 캐피탈 대부분이 우대 심사 문을 활짝 열어 두는 구간이라 초기비용을 낮춰도 조건이 잘 나옵니다.' },
-    { min: 800, tip: '좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증으로도 승인 기대가 충분하니 선납금 없이 월 납입료를 낮춰보세요.' },
-    { min: 700, tip: '우대 심사 구간에 들어왔습니다. 좋습니다! 이대로 진행까지 가보시죠! 보증금 없이도 주요 캐피탈 승인 기대가 높고, 잔가 우대 조건까지 받아볼 수 있습니다.' },
-    { min: 600, tip: '안정적인 승인 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 소득 증빙만 갖춰지면 무보증과 보증금 조합 중 유리한 쪽을 골라 잡을 수 있습니다.' },
-    { min: 500, tip: '승인 가능선에 딱 걸친 구간입니다. 재직·소득 확인만 되면 충분히 해볼 만하니, 보증금 10~20%를 살짝 얹으면 조건이 한 단계 안정됩니다. 지금 조건으로 슬쩍 상담받아 보세요.' },
-    { min: 400, tip: '조건 설계 한 번이면 달라지는 구간입니다. 소득 증빙을 탄탄히 챙기고 보증금 20~30%를 준비하면 탄력 심사로 승인 문을 열 수 있습니다. 혼자 접지 말고 상담으로 루트를 찾아보세요.' },
-    { min: 300, tip: '조금만 보완하면 되는 구간입니다. 보증금 비중을 높이거나 카드·통신비 납부 이력을 3~6개월 쌓아 신용점수를 올려 보세요. 저신용 예외 심사 창구도 함께 살펴드립니다.' },
-    { min: 200, tip: '쉽지 않은 구간이지만 길은 있습니다. 보증금 30% 이상과 소득 증빙을 갖춰 탄력 심사 제휴사를 노려보세요. 차종을 조금 낮추면 승인 확률이 쑥 올라갑니다.' },
-    { min: 0, tip: '많이 막막하셨을 텐데 혼자 고민하지 마세요. 신용 회복과 함께 보증금·공동명의·제휴 심사까지 현실적인 대안을 설계해 드립니다. 1:1 비공개 상담으로 먼저 슬쩍 확인해 보세요.' }
+    { min: 950, tip: '와, 이 정도면 최상위 우량 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증·최저금리 우대를 바로 노려볼 수 있으니, 마음에 드는 트림과 옵션으로 견적을 마무리해 보세요. 이 조건 그대로 저신용 전문·최저가 전문 최팀장에게 편하게 문의하시면 최저가 라인까지 맞춰 드립니다.' },
+    { min: 900, tip: '매우 좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 주요 캐피탈 대부분이 우대 심사 문을 활짝 열어 두는 구간이라 초기비용을 낮춰도 조건이 잘 나옵니다. 같은 차를 더 싸게 타는 마무리는 결국 상담 속도입니다. 저신용 전문·최저가 전문 최팀장에게 편하게 물어보세요.' },
+    { min: 800, tip: '좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증으로도 승인 기대가 충분하니 선납금 없이 월 납입료를 낮춰보세요. 같은 차라도 최저가 라인을 아는 저신용 전문·최저가 전문 최팀장에게 편하게 문의하시면 몇만 원이 더 빠집니다.' },
+    { min: 700, tip: '우대 심사 구간에 들어왔습니다. 좋습니다! 이대로 진행까지 가보시죠! 보증금 없이도 주요 캐피탈 승인 기대가 높고, 잔가 우대 조건까지 받아볼 수 있습니다. 여기서 최저가까지 챙기려면 저신용부터 우량까지 다뤄 온 최팀장에게 편하게 문의해 보세요.' },
+    { min: 600, tip: '안정적인 승인 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 소득 증빙만 갖춰지면 무보증과 보증금 조합 중 유리한 쪽을 골라 잡을 수 있습니다. 최저가 견적까지 같이 비교하려면 저신용 전문·최저가 전문 최팀장에게 편하게 문의해 보세요.' },
+    { min: 500, tip: '승인 가능선에 딱 걸친 구간입니다. 재직·소득 확인만 되면 충분히 해볼 만하고, 보증금 10~20%를 살짝 얹으면 조건이 한 단계 안정됩니다. 같은 점수에서도 루트가 갈리니, 저신용 전문·최저가 전문 최팀장에게 편하게 문의해 보세요. 지금 조건으로 슬쩍 짚어 드립니다.' },
+    { min: 400, tip: '조건 설계 한 번이면 달라지는 구간입니다. 소득 증빙을 탄탄히 챙기고 보증금 20~30%를 준비하면 탄력 심사로 승인 문을 열 수 있습니다. 혼자 접지 마시고 저신용 전문·최저가 전문 최팀장에게 편하게 문의해 보세요. 되는 루트부터 짚어 드립니다.' },
+    { min: 300, tip: '조금만 보완하면 되는 구간입니다. 보증금 비중을 높이거나 카드·통신비 납부 이력을 3~6개월 쌓아 신용점수를 올려 보세요. 저신용 예외 심사 창구까지 아는 최팀장에게 편하게 문의하시면 길이 보입니다. 최저가 조건도 함께 찾아 드립니다.' },
+    { min: 200, tip: '쉽지 않은 구간이지만 길은 있습니다. 보증금 30% 이상과 소득 증빙을 갖춰 탄력 심사 제휴사를 노려보세요. 차종을 조금 낮추면 승인 확률이 쑥 올라갑니다. 저신용 전문 최팀장에게 편하게 문의해 보세요. 최저가까지 같이 맞춰 드립니다.' },
+    { min: 0, tip: '많이 막막하셨을 텐데 혼자 고민하지 마세요. 신용 회복과 함께 보증금·공동명의·제휴 심사까지 현실적인 대안을 설계해 드립니다. 저신용 전문·최저가 전문 최팀장에게 편하게 문의해 보세요. 1:1 비공개라 부담 없이 물어보시면 됩니다.' }
   ];
 
   function auditTip(score) {
@@ -4864,7 +4856,6 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
   loadSession();
   ensureCar();
   render();
-  setHfTab(hfTab);
   renderAuditScore();
   renderAuditPills();
   setRivalOpen(false);
