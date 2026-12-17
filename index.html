@@ -5854,6 +5854,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       flashCopy(m.brand + ' ' + m.name + '은(는) 운용리스 전용 차종이라 리스 기준으로 계산합니다.', 'info', 2600);
     }
     if (state.seg !== '전체' && m.origin !== state.seg) state.seg = '전체';
+    if (state.brand && m && m.brand !== state.brand) state.brand = '';
     var bucket = null;
     BUDGETS.forEach(function (b) { if (b.key === state.budget) bucket = b; });
     if (bucket && state.budget !== '전체') {
