@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0D1526">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <title>시크릿 견적 | 장기렌트·리스 견적</title>
-<meta name="description" content="연락처 입력 없이 신차 44차종 장기렌트·리스 월 납입료와 재고 상태를 확인합니다. 상담을 직접 요청하기 전까지 연락처 수집, 신용조회, 제3자 제공이 없습니다.">
+<meta name="description" content="연락처 입력 없이 신차 284차종 장기렌트·리스 월 납입료와 재고 상태를 확인합니다. 상담을 직접 요청하기 전까지 연락처 수집, 신용조회, 제3자 제공이 없습니다.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="시크릿 견적">
 <meta property="og:type" content="website">
@@ -1035,6 +1035,10 @@ main{background:transparent}
 .filter-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11px;font-weight:700;color:var(--muted)}
 #listCount{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
 .filter-hint{font-weight:600;color:var(--muted)}
+.lease-only{display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:999px;background:rgba(196,154,69,.12);color:#8A6A1F;font-size:10.5px;font-weight:800;letter-spacing:.01em}
+.brand-pick{display:flex;align-items:center;gap:8px;margin-top:9px}
+.brand-pick-k{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.brand-pick select{flex:1 1 auto;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-family:inherit;font-size:13px;font-weight:700;color:var(--ink)}
 
 .cmpbar{position:sticky;top:calc(var(--nav-h) + 8px);z-index:6;display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;margin-top:12px;padding:8px 11px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:0 14px 30px rgba(13,21,38,.24)}
 .cmpbar[hidden]{display:none}
@@ -1182,7 +1186,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 /* ==========================================================================
    시크릿 견적 · 2026-12-15 3차 (히어로 차량 찾기 · 18차종 탭 통합)
    - 첫 화면 오른쪽 사진 판을 걷어내고 '차량 바로 찾기'를 다크 미드나잇 카드로 얹는다.
-   - 18차종 쇼룸(#cars)을 추천 견적(#featured)의 네 번째 탭 '전체 44차종'으로 합친다. (2026-12-17: 44차종으로 확대)
+   - 18차종 쇼룸(#cars)을 추천 견적(#featured)의 네 번째 탭 '전체 차종'으로 합친다. (2026-12-17: 33개 브랜드 284차종으로 확대)
    - 카드를 누르면 계약 조건(#studioCond)으로 부드럽게 내려간다.
    ========================================================================== */
 
@@ -1209,7 +1213,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 .hero-finder .fchip:hover{border-color:var(--gold);background:#16233C;color:#fff}
 .hero-finder .fchip.is-on{border-color:var(--gold);background:var(--gold);color:#171208}
 
-/* ---------- 추천 견적: 네 탭 (즉시출고 추천 · 이달의 특가 조건 · 조건별 인기 견적 · 전체 44차종) ---------- */
+/* ---------- 추천 견적: 네 탭 (즉시출고 추천 · 이달의 특가 조건 · 조건별 인기 견적 · 전체 차종) ---------- */
 .feat-tab{padding:0 12px;font-size:12px;letter-spacing:-0.04em}
 .feat-tab-n{min-width:18px;height:18px;font-size:9.5px}
 .feat-panel--all .filterbar{margin-top:2px}
@@ -1398,11 +1402,11 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 /* ==========================================================================
    시크릿 견적 · 2026-12-15 5차 (01 계약 조건 위 미니 차량 전환 바)
    - 스튜디오 카드 바로 위에 '차량 변경' 한 줄(46px)만 얹는다. 카드가 아니다.
-   - 차종을 치면 44차종이 그 자리에서 걸러지고, 고르면 스튜디오의 01·02와
+   - 차종을 치면 전체 차종이 그 자리에서 걸러지고, 고르면 스튜디오의 01·02와
      조건 견적이 그 자리에서 다시 계산된다. (페이지는 #calc에서 움직이지 않는다)
    ========================================================================== */
 
-/* 6차: 펼친 44차종 목록이 아래 카드 위로 비쳐 보이던 문제. 목록은 흰 바탕의 불투명 상자 안에서만
+/* 6차: 펼친 차종 목록이 아래 카드 위로 비쳐 보이던 문제. 목록은 흰 바탕의 불투명 상자 안에서만
    스크롤하고, 바는 다크 미드나잇 + 샴페인 골드 테두리로 01 계약 조건 위에서 바로 눈에 띈다. */
 #carSwap{position:relative;z-index:40;scroll-margin-top:96px}
 .cswap{order:-1;display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:0 11px;border:1.5px solid #C49A45;border-radius:12px;background:#0D1526;box-shadow:0 10px 24px rgba(13,21,38,.30)}
@@ -1462,7 +1466,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       <ul class="hero-facts">
         <li><b>0건</b><span>연락처 요구</span></li>
         <li><b>0회</b><span>신용조회</span></li>
-        <li><b>10초</b><span>44차종 계산</span></li>
+        <li><b>10초</b><span>284차종 계산</span></li>
       </ul>
     </div>
     <div class="hero-finder" id="heroFinder" aria-labelledby="heroFindH">
@@ -1606,7 +1610,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
           <li><span class="vs-num">02</span>원할 때만 1:1 카톡·문자</li>
           <li><span class="vs-num">03</span>트림·옵션·조건 실시간 계산</li>
         </ul>
-        <p class="vs-note">44차종 82개 옵션을 직접 조합해 내 조건의 월 납입료를 바로 확인합니다.</p>
+        <p class="vs-note">33개 브랜드 284차종을 직접 조합해 내 조건의 월 납입료를 바로 확인합니다.</p>
       </div>
     </div>
     <div class="vs-punch">
@@ -1619,15 +1623,15 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 <section class="sec" id="featured" aria-labelledby="feat-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-k">추천 · 특가 · 인기 · 44차종</p>
+      <p class="sec-k">추천 · 특가 · 인기 · 전체 차종</p>
       <h2 id="feat-h">견적 보는 곳은 여기 한 곳</h2>
-      <p>탭 하나로 즉시출고 추천, 이달의 특가 조건, 조건별 인기 견적, 44차종 전체를 봅니다</p>
+      <p>탭 하나로 즉시출고 추천, 이달의 특가 조건, 조건별 인기 견적, 33개 브랜드 전체 차종을 봅니다</p>
     </div>
     <div class="feat-tabs" role="tablist" aria-label="추천 견적 보기">
       <button type="button" class="feat-tab" role="tab" id="tabShow" data-tab="show" aria-selected="true" aria-controls="panelShow">즉시출고 추천<span class="feat-tab-n">8</span></button>
       <button type="button" class="feat-tab" role="tab" id="tabDeal" data-tab="deal" aria-selected="false" aria-controls="panelDeal" tabindex="-1">이달의 특가 조건<span class="feat-tab-n">4</span></button>
       <button type="button" class="feat-tab" role="tab" id="tabBoard" data-tab="board" aria-selected="false" aria-controls="panelBoard" tabindex="-1">조건별 인기 견적<span class="feat-tab-n" id="tabBoardN">6</span></button>
-      <button type="button" class="feat-tab" role="tab" id="tabAll" data-tab="all" aria-selected="false" aria-controls="panelAll" tabindex="-1">전체 44차종<span class="feat-tab-n" id="tabAllN">44</span></button>
+      <button type="button" class="feat-tab" role="tab" id="tabAll" data-tab="all" aria-selected="false" aria-controls="panelAll" tabindex="-1">전체 차종<span class="feat-tab-n" id="tabAllN">284</span></button>
     </div>
     <div class="feat-panel feat-panel--strip" id="panelShow" role="tabpanel" aria-labelledby="tabShow" tabindex="0">
       <div class="strip-wrap">
@@ -1648,8 +1652,13 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
         <div class="chip-row" role="group" aria-label="차량 구분">
           <button type="button" class="chip" data-g="seg" data-v="전체" aria-pressed="true">전체</button>
           <button type="button" class="chip" data-g="seg" data-v="국산" aria-pressed="false">국산</button>
-          <button type="button" class="chip" data-g="seg" data-v="수입" aria-pressed="false">수입</button>
+          <button type="button" class="chip" data-g="seg" data-v="유럽" aria-pressed="false">유럽</button>
+          <button type="button" class="chip" data-g="seg" data-v="일본" aria-pressed="false">일본</button>
+          <button type="button" class="chip" data-g="seg" data-v="미국" aria-pressed="false">미국</button>
         </div>
+        <label class="brand-pick"><span class="brand-pick-k">브랜드</span>
+          <select id="brandFilter" aria-label="브랜드 선택"></select>
+        </label>
         <div class="chip-row chip-row--budget" role="group" aria-label="월 예산">
           <button type="button" class="chip" data-g="budget" data-v="전체" aria-pressed="true">예산 전체<span class="chip-n" data-cn="전체"></span></button>
           <button type="button" class="chip" data-g="budget" data-v="40만원 이하" aria-pressed="false">40만원 이하<span class="chip-n" data-cn="40만원 이하"></span></button>
@@ -1660,7 +1669,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
           <button type="button" class="chip" data-g="budget" data-v="120만원 이상" aria-pressed="false">120만원 이상<span class="chip-n" data-cn="120만원 이상"></span></button>
         </div>
         <div class="filter-meta">
-          <span id="listCount">44차종</span>
+          <span id="listCount">284차종</span>
           <span class="filter-hint">월 예산을 누르면 조건에 맞는 차만 남습니다</span>
         </div>
       </div>
@@ -1673,7 +1682,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       </div>
 
       <div class="showroom" id="carList"></div>
-      <p class="feat-note" id="listSummary">10개 브랜드 44차종</p>
+      <p class="feat-note" id="listSummary">33개 브랜드 284차종</p>
     </div>
   </div>
 </section>
@@ -1691,7 +1700,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
         <span class="cswap-k">차량 변경</span>
         <span class="cswap-cur" id="carSwapCur">현대 그랜저</span>
         <input class="cswap-in" id="carSwapInput" type="search" inputmode="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="carSwapList" aria-autocomplete="list" aria-label="차종명 검색 (예: 쏘렌토, G80)" placeholder="차종명 검색 (예: 쏘렌토, G80)">
-        <div class="cswap-list" id="carSwapList" role="listbox" aria-label="전체 44차종" hidden></div>
+        <div class="cswap-list" id="carSwapList" role="listbox" aria-label="전체 차종" hidden></div>
       </div>
       <div class="deck">
         <div class="deck-block" id="studioCond">
@@ -2485,7 +2494,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년 12월 1일 가격표 기준입니다. 세부 트림 가격은 상담 시 확정해 안내합니다.'
     },
     {
-      id: 'c200', brand: '벤츠', origin: '수입', name: 'C 200', base: 6510, res: 0.47,
+      id: 'c200', brand: '벤츠', origin: '유럽', name: 'C 200', base: 6510, res: 0.47,
       trims: [
         { name: '아방가르드', price: 6510, stock: '발주 진행', loc: '' },
         { name: 'AMG 라인', price: 6830, stock: '발주 진행', loc: '' }
@@ -2500,7 +2509,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년식 기준입니다. 옵션 가격은 12월 옵션 가격표의 아방가르드 선택 사양 기준입니다.'
     },
     {
-      id: 'e200', brand: '벤츠', origin: '수입', name: 'E 200', base: 7750, res: 0.48,
+      id: 'e200', brand: '벤츠', origin: '유럽', name: 'E 200', base: 7750, res: 0.48,
       trims: [
         { name: '아방가르드', price: 7750, stock: '재고 있음', loc: '' },
         { name: 'AMG 라인', price: 8100, stock: '유사재고 있음', loc: '' }
@@ -2512,7 +2521,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년식 기준입니다. 부메스터 4D 사운드와 헤드업 디스플레이는 E 200에서 유료 선택 사양이며 금액은 상담 시 확정해 안내합니다. 발광 라디에이터 그릴은 AMG 라인에서 고릅니다.'
     },
     {
-      id: 'glc300', brand: '벤츠', origin: '수입', name: 'GLC 300', base: 8250, res: 0.47,
+      id: 'glc300', brand: '벤츠', origin: '유럽', name: 'GLC 300', base: 8250, res: 0.47,
       trims: [
         { name: '4MATIC 아방가르드', price: 8250, stock: '발주 진행', loc: '' },
         { name: '4MATIC AMG 라인', price: 9250, stock: '발주 진행', loc: '' }
@@ -2524,7 +2533,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년식 기준입니다. 아방가르드·AMG 라인에는 부메스터 사운드와 헤드업 디스플레이가 기본으로 들어가 별도 옵션으로 두지 않았습니다.'
     },
     {
-      id: 'a6', brand: '아우디', origin: '수입', name: 'A6 40 TFSI', base: 6630, res: 0.44,
+      id: 'a6', brand: '아우디', origin: '유럽', name: 'A6 40 TFSI', base: 6630, res: 0.44,
       trims: [
         { name: '프리미엄', price: 6630, stock: '재고 있음', loc: '' }
       ],
@@ -2536,7 +2545,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년식 기준입니다. 선택 옵션은 어드밴스드·S라인 트림에서 고르는 사양이며 프리미엄 트림은 옵션 구성이 다릅니다.'
     },
     {
-      id: 'q5', brand: '아우디', origin: '수입', name: 'Q5 40 TFSI', base: 6673, res: 0.44,
+      id: 'q5', brand: '아우디', origin: '유럽', name: 'Q5 40 TFSI', base: 6673, res: 0.44,
       trims: [
         { name: '프리미엄', price: 6673, stock: '발주 진행', loc: '' }
       ],
@@ -2550,7 +2559,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년식 기준입니다. 옵션 가격은 2026 Q5 40 TFSI 카탈로그 기준이며 라이트 패키지와 21인치 휠은 S라인 전용입니다.'
     },
     {
-      id: 'trax', brand: '쉐보레', origin: '수입', name: '트랙스 크로스오버', base: 2155, res: 0.38,
+      id: 'trax', brand: '쉐보레', origin: '국산', name: '트랙스 크로스오버', base: 2155, res: 0.38,
       trims: [
         { name: 'LS 1.2 터보', price: 2155, stock: '재고 있음', loc: '' },
         { name: 'Redline 1.2 터보', price: 2565, stock: '재고 있음', loc: '' },
@@ -2566,7 +2575,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '일부 트림과 색상은 재고가 한정되어 있습니다. 옵션 가격은 2026년 7월 가격표 기준입니다.'
     },
     {
-      id: 'trailblazer', brand: '쉐보레', origin: '수입', name: '트레일블레이저', base: 2757, res: 0.38,
+      id: 'trailblazer', brand: '쉐보레', origin: '국산', name: '트레일블레이저', base: 2757, res: 0.38,
       trims: [
         { name: 'LT 1.3 터보', price: 2757, stock: '재고 있음', loc: '' }
       ],
@@ -2707,7 +2716,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 2.5 터보 기준입니다. 3.3 터보와 AWD는 상담 시 안내합니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 's500', brand: '벤츠', origin: '수입', name: 'S 500', base: 15400, res: 0.43,
+      id: 's500', brand: '벤츠', origin: '유럽', name: 'S 500', base: 15400, res: 0.43,
       trims: [
         { name: 'The New S-Class 4MATIC', price: 15400, stock: '발주 진행', loc: '' }
       ],
@@ -2715,7 +2724,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 S-Class 기준입니다. 세부 트림과 옵션은 상담 시 확정합니다.'
     },
     {
-      id: 'cla250', brand: '벤츠', origin: '수입', name: 'CLA 250', base: 5820, res: 0.45,
+      id: 'cla250', brand: '벤츠', origin: '유럽', name: 'CLA 250', base: 5820, res: 0.45,
       trims: [
         { name: 'CLA 250 4MATIC', price: 5820, stock: '유사재고 있음', loc: '' }
       ],
@@ -2723,7 +2732,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년형 기준입니다. 2027년형 신형 CLA는 별도 견적으로 안내합니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 'bmw320', brand: 'BMW', origin: '수입', name: '320i', base: 5590, res: 0.46,
+      id: 'bmw320', brand: 'BMW', origin: '유럽', name: '320i', base: 5590, res: 0.46,
       trims: [
         { name: '3 Series F/L 320i', price: 5590, stock: '발주 진행', loc: '' }
       ],
@@ -2731,7 +2740,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 3시리즈 기준입니다. 세부 트림과 옵션은 상담 시 확정합니다.'
     },
     {
-      id: 'bmw520', brand: 'BMW', origin: '수입', name: '520i', base: 7070, res: 0.49,
+      id: 'bmw520', brand: 'BMW', origin: '유럽', name: '520i', base: 7070, res: 0.49,
       trims: [
         { name: 'The New 5 Series 520i', price: 7070, stock: '발주 진행', loc: '' }
       ],
@@ -2739,7 +2748,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 5시리즈 기준입니다. M 스포츠 패키지 조건은 상담 시 안내합니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 'x3', brand: 'BMW', origin: '수입', name: 'X3', base: 6940, res: 0.47,
+      id: 'x3', brand: 'BMW', origin: '유럽', name: 'X3', base: 6940, res: 0.47,
       trims: [
         { name: 'New X3 20 xDrive', price: 6940, stock: '발주 진행', loc: '' }
       ],
@@ -2747,7 +2756,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 X3 기준입니다. 디젤·M 스포츠 조건은 상담 시 확정합니다.'
     },
     {
-      id: 'x5', brand: 'BMW', origin: '수입', name: 'X5', base: 12070, res: 0.45,
+      id: 'x5', brand: 'BMW', origin: '유럽', name: 'X5', base: 12070, res: 0.45,
       trims: [
         { name: 'The New X5 xDrive40i', price: 12070, stock: '발주 진행', loc: '' }
       ],
@@ -2755,7 +2764,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 X5 기준입니다. 7인승·M 스포츠 조건은 상담 시 확정합니다.'
     },
     {
-      id: 'q7', brand: '아우디', origin: '수입', name: 'Q7 50 TDI', base: 11800, res: 0.42,
+      id: 'q7', brand: '아우디', origin: '유럽', name: 'Q7 50 TDI', base: 11800, res: 0.42,
       trims: [
         { name: 'Q7 50 TDI quattro', price: 11800, stock: '발주 진행', loc: '' },
         { name: 'Q7 55 TFSI quattro', price: 12100, stock: '발주 진행', loc: '' }
@@ -2764,7 +2773,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2026년식 기준입니다. 프리미엄 트림과 옵션은 상담 시 확정합니다.'
     },
     {
-      id: 'xc60', brand: '볼보', origin: '수입', name: 'XC60', base: 6570, res: 0.44,
+      id: 'xc60', brand: '볼보', origin: '유럽', name: 'XC60', base: 6570, res: 0.44,
       trims: [
         { name: 'XC60 B5 AWD Plus', price: 6570, stock: '발주 진행', loc: '' },
         { name: 'XC60 B5 AWD Ultra', price: 7330, stock: '발주 진행', loc: '' }
@@ -2773,7 +2782,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 마일드 하이브리드 기준입니다. T8 플러그인 하이브리드는 별도 견적입니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 'xc90', brand: '볼보', origin: '수입', name: 'XC90', base: 8820, res: 0.42,
+      id: 'xc90', brand: '볼보', origin: '유럽', name: 'XC90', base: 8820, res: 0.42,
       trims: [
         { name: 'XC90 B6 AWD Plus', price: 8820, stock: '발주 진행', loc: '' },
         { name: 'XC90 B6 AWD Ultra', price: 9990, stock: '발주 진행', loc: '' }
@@ -2782,7 +2791,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 기준입니다. T8 플러그인 하이브리드는 별도 견적입니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 'model3', brand: '테슬라', origin: '수입', name: 'Model 3', base: 4699, res: 0.38,
+      id: 'model3', brand: '테슬라', origin: '미국', name: 'Model 3', base: 4699, res: 0.38,
       trims: [
         { name: 'Model 3 RWD', price: 4699, stock: '유사재고 있음', loc: '' },
         { name: 'Model 3 Long Range RWD', price: 5999, stock: '발주 진행', loc: '' },
@@ -2792,7 +2801,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 기준입니다. 전기차 보조금 반영 전 차량가이며 보조금은 상담 시 확인합니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 'modely', brand: '테슬라', origin: '수입', name: 'Model Y', base: 4999, res: 0.39,
+      id: 'modely', brand: '테슬라', origin: '미국', name: 'Model Y', base: 4999, res: 0.39,
       trims: [
         { name: 'Model Y Premium RWD', price: 4999, stock: '유사재고 있음', loc: '' },
         { name: 'Model Y Premium Long Range AWD', price: 6699, stock: '발주 진행', loc: '' }
@@ -2801,12 +2810,2391 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       note: '2027년형 기준입니다. 보조금 반영 전 차량가이며 6인승 L은 별도 견적입니다. 옵션과 세부 사양은 상담 시 확정합니다.'
     },
     {
-      id: 'cayenne', brand: '포르쉐', origin: '수입', name: '카이엔', base: 14990, res: 0.50,
+      id: 'cayenne', brand: '포르쉐', origin: '유럽', name: '카이엔', base: 14990, res: 0.50,
       trims: [
         { name: 'Cayenne 3.0 가솔린', price: 14990, stock: '발주 진행', loc: '' }
       ],
       options: [],
       note: '2027년형 기준입니다. 쿠페·하이브리드와 옵션은 상담 시 확정합니다.'
+    },
+
+  /* ==== 33개 브랜드 확장 (2026-12 통합견적기 카탈로그) */
+    {
+      id: 'hyhev', brand: '현대', origin: '국산', name: '디 올 뉴 아반떼 HEV', base: 2899, res: 0.55,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 2899, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3556, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyn', brand: '현대', origin: '국산', name: '더 뉴 아반떼 N', base: 3309, res: 0.47,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 3309, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3794, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev2', brand: '현대', origin: '국산', name: '쏘나타 디 엣지 HEV', base: 3189, res: 0.53,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 3189, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4069, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev3', brand: '현대', origin: '국산', name: '더 뉴 그랜저 HEV', base: 4721, res: 0.51,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 4721, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5946, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy6n', brand: '현대', origin: '국산', name: '아이오닉 6 N', base: 7869, res: 0.45, noRent: 1,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 7869, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 8048, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy', brand: '현대', origin: '국산', name: '캐스퍼 일렉트릭', base: 2698, res: 0.38,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2698, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3457, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy2', brand: '현대', origin: '국산', name: '베뉴', base: 1637, res: 0.53,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 1637, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 2440, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev4', brand: '현대', origin: '국산', name: '디 올 뉴 코나 HEV', base: 2853, res: 0.41,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2853, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3619, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev5', brand: '현대', origin: '국산', name: '디 올 뉴 투싼 HEV', base: 3572, res: 0.57,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3572, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4467, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy3', brand: '현대', origin: '국산', name: '디 올 뉴 넥쏘', base: 7528, res: 0.32,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7528, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8379, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 수소 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev6', brand: '현대', origin: '국산', name: '디 올 뉴 싼타페 HEV', base: 3827, res: 0.57,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3827, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5304, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy5n', brand: '현대', origin: '국산', name: '아이오닉 5 N', base: 7769, res: 0.45,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7769, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8142, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy9', brand: '현대', origin: '국산', name: '아이오닉 9', base: 6656, res: 0.41,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6656, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8315, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy4', brand: '현대', origin: '국산', name: '디 올 뉴 팰리세이드', base: 4383, res: 0.53,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4383, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7770, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev7', brand: '현대', origin: '국산', name: '디 올 뉴 팰리세이드 HEV', base: 4925, res: 0.51,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4925, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8399, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyhev8', brand: '현대', origin: '국산', name: '더 뉴 스타리아 HEV', base: 3617, res: 0.57,
+      seg: '승합',
+      trims: [
+        { name: '기본 트림', price: 3617, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7617, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyev', brand: '현대', origin: '국산', name: '더 뉴 스타리아 EV', base: 5792, res: 0.41,
+      seg: '승합',
+      trims: [
+        { name: '기본 트림', price: 5792, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8482, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy5', brand: '현대', origin: '국산', name: '쏠라티', base: 6441, res: 0.43,
+      seg: '승합',
+      trims: [
+        { name: '기본 트림', price: 6441, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7104, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy6', brand: '현대', origin: '국산', name: '카운티', base: 7430, res: 0.43, noRent: 1,
+      seg: '승합',
+      trims: [
+        { name: '기본 트림', price: 7430, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 9490, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy7', brand: '현대', origin: '국산', name: '카운티 일렉트릭', base: 20200, res: 0.35, noRent: 1,
+      seg: '승합',
+      trims: [
+        { name: '기본 트림', price: 20200, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 21215, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy22', brand: '현대', origin: '국산', name: '포터2', base: 2028, res: 0.47, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 2028, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 2666, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 LPG 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy23', brand: '현대', origin: '국산', name: '포터2 특장차', base: 2380, res: 0.45, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 2380, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 4210, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 LPG 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy2electric', brand: '현대', origin: '국산', name: '포터2 Electric', base: 4325, res: 0.41, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 4325, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 5524, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy8', brand: '현대', origin: '국산', name: '더 뉴 마이티', base: 5174, res: 0.45, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 5174, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 11563, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hy10', brand: '현대', origin: '국산', name: '파비스', base: 8259, res: 0.43, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 8259, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 16190, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hyst1', brand: '현대', origin: '국산', name: 'ST1', base: 5595, res: 0.41, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 5595, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 7406, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'ki', brand: '기아', origin: '국산', name: '더 뉴 모닝', base: 1375, res: 0.47,
+      seg: '경형',
+      trims: [
+        { name: '기본 트림', price: 1375, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 1911, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev', brand: '기아', origin: '국산', name: '더 레이 EV', base: 2795, res: 0.38,
+      seg: '경형',
+      trims: [
+        { name: '기본 트림', price: 2795, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3062, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev4', brand: '기아', origin: '국산', name: '더 EV4', base: 3980, res: 0.41, disc: 70,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 3980, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5247, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev4gt', brand: '기아', origin: '국산', name: '더 EV4 GT', base: 5433, res: 0.41, disc: 70,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 5433, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5517, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kik5hev', brand: '기아', origin: '국산', name: '더 뉴 K5 HEV', base: 3198, res: 0.51, disc: 200,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 3198, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3921, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kithenewk8hev', brand: '기아', origin: '국산', name: 'The New K8 HEV', base: 4163, res: 0.47, disc: 150,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 4163, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5132, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kik9', brand: '기아', origin: '국산', name: '더 뉴 K9', base: 5871, res: 0.43, disc: 350,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 5871, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8703, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev3gt', brand: '기아', origin: '국산', name: '더 EV3 GT', base: 5293, res: 0.41, disc: 70,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5293, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5375, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev5', brand: '기아', origin: '국산', name: '더 EV5', base: 4092, res: 0.41, disc: 70,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4092, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5314, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev5gt', brand: '기아', origin: '국산', name: '더 EV5 GT', base: 5574, res: 0.38, disc: 70,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5574, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5684, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kihev', brand: '기아', origin: '국산', name: '더 뉴 니로 HEV', base: 2842, res: 0.57, disc: 150,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2842, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3472, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kihev2', brand: '기아', origin: '국산', name: '디 올 뉴 셀토스 HEV', base: 2855, res: 0.57,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2855, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3623, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kihev3', brand: '기아', origin: '국산', name: '더 뉴 스포티지 HEV', base: 3263, res: 0.57, disc: 150,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3263, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4283, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev6gt', brand: '기아', origin: '국산', name: '더 뉴 EV6 GT', base: 7111, res: 0.41, disc: 70,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7111, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kihev4', brand: '기아', origin: '국산', name: '더 뉴 쏘렌토 HEV', base: 3824, res: 0.57, disc: 200,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3824, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5211, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kiev9gt', brand: '기아', origin: '국산', name: '더 EV9 GT', base: 8350, res: 0.38, disc: 70,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8350, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8474, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kihev5', brand: '기아', origin: '국산', name: '더 뉴 카니발 HEV', base: 4006, res: 0.53, disc: 200,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 4006, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9968, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kipv5', brand: '기아', origin: '국산', name: 'PV5', base: 4100, res: 0.41, disc: 70,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 4100, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5390, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'ki2', brand: '기아', origin: '국산', name: '타스만', base: 3399, res: 0.45, disc: 150, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 3399, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 5255, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'ki3', brand: '기아', origin: '국산', name: '봉고3 트럭', base: 1988, res: 0.49, disc: 100, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 1988, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 2677, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 LPG 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'ki32', brand: '기아', origin: '국산', name: '봉고3 특장차', base: 2365, res: 0.47, disc: 100, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 2365, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 4150, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 LPG 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'ki3ev', brand: '기아', origin: '국산', name: '봉고3 EV', base: 4325, res: 0.41, disc: 70, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 4325, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 6421, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'geg70', brand: '제네시스', origin: '국산', name: 'G70 슈팅 브레이크', base: 4633, res: 0.47,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 4633, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5331, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'geelectrifiedg80', brand: '제네시스', origin: '국산', name: 'Electrified G80 F/L', base: 8355, res: 0.41,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 8355, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8479, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'geg80hev', brand: '제네시스', origin: '국산', name: 'G80 HEV', base: 6880, res: 0.51, noRent: 1,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 6880, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 9625, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2028년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gegv60', brand: '제네시스', origin: '국산', name: 'GV60 마그마', base: 9651, res: 0.41,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 9651, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9788, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'geelectrifiedgv7', brand: '제네시스', origin: '국산', name: 'Electrified GV70 F/L', base: 7416, res: 0.41,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7416, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7656, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gegv80hev', brand: '제네시스', origin: '국산', name: 'GV80 HEV', base: 7680, res: 0.53,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7680, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 10575, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gegv80coupe', brand: '제네시스', origin: '국산', name: 'GV80 Coupe', base: 8016, res: 0.49,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8016, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 11035, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gegv90', brand: '제네시스', origin: '국산', name: 'GV90', base: 13950, res: 0.45,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 13950, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 23950, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gm', brand: 'GMC', origin: '국산', name: '아카디아', base: 8990, res: 0.43, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8990, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 9128, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gmev', brand: 'GMC', origin: '국산', name: '험머 EV', base: 24657, res: 0.38, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 24657, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 24800, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gm2', brand: 'GMC', origin: '국산', name: '시에라', base: 9420, res: 0.45, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 9420, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 9640, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'gm3', brand: 'GMC', origin: '국산', name: '캐니언', base: 7685, res: 0.43, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 7685, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kg', brand: 'KG모빌리티', origin: '국산', name: '더 뉴 티볼리', base: 1906, res: 0.45,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 1906, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 2747, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kg2', brand: 'KG모빌리티', origin: '국산', name: '액티언', base: 3417, res: 0.45,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3417, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3837, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kghev', brand: 'KG모빌리티', origin: '국산', name: '액티언 HEV', base: 3652, res: 0.45,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3652, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3852, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kg3', brand: 'KG모빌리티', origin: '국산', name: '뉴 토레스', base: 2765, res: 0.43,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2765, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3557, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kghev2', brand: 'KG모빌리티', origin: '국산', name: '뉴 토레스 HEV', base: 3162, res: 0.45,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3162, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3711, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kgevx', brand: 'KG모빌리티', origin: '국산', name: '토레스 EVX', base: 4438, res: 0.38,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4438, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4891, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kg4', brand: 'KG모빌리티', origin: '국산', name: '렉스턴 뉴 아레나', base: 3952, res: 0.43,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3952, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4664, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kg5', brand: 'KG모빌리티', origin: '국산', name: '렉스턴 써밋', base: 5146, res: 0.43,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5146, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5270, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kgq300', brand: 'KG모빌리티', origin: '국산', name: '무쏘 Q300', base: 2990, res: 0.45, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 2990, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 4730, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'kgev', brand: 'KG모빌리티', origin: '국산', name: '무쏘 EV', base: 4800, res: 0.41, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 4800, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 5380, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rnarkana', brand: '르노코리아', origin: '국산', name: 'Arkana', base: 2300, res: 0.45,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2300, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 2677, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rnarkanaetech', brand: '르노코리아', origin: '국산', name: 'Arkana E-TECH', base: 2807, res: 0.45,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 2807, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 3358, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rn', brand: '르노코리아', origin: '국산', name: '그랑 콜레오스', base: 3496, res: 0.43,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3496, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4205, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rnetech', brand: '르노코리아', origin: '국산', name: '그랑 콜레오스 E-Tech', base: 3772, res: 0.43,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3772, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4532, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rne', brand: '르노코리아', origin: '국산', name: '세닉 E-테크 일렉트릭', base: 5159, res: 0.38, noRent: 1,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5159, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 5955, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rn2', brand: '르노코리아', origin: '국산', name: '필랑트', base: 4289, res: 0.43,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4289, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5251, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewaclassfl', brand: '벤츠', origin: '유럽', name: 'The New A-Class F/L', base: 4870, res: 0.44, discPct: 10,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 4870, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8880, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bztheallnewelect', brand: '벤츠', origin: '유럽', name: 'The All New Electric CLA', base: 5290, res: 0.40, discPct: 10,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 5290, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6770, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bztheallnewcle', brand: '벤츠', origin: '유럽', name: 'The All New CLE', base: 7520, res: 0.47, discPct: 10,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 7520, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 13870, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzmaybachsl', brand: '벤츠', origin: '유럽', name: 'Maybach SL', base: 34400, res: 0.43, discPct: 10,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 34400, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 34800, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewmaybachs', brand: '벤츠', origin: '유럽', name: 'The New Maybach S-Class', base: 31700, res: 0.47, discPct: 10, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 31700, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 40700, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzmaybachglsclas', brand: '벤츠', origin: '유럽', name: 'Maybach GLS-Class F/L', base: 28900, res: 0.47, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 28900, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 33700, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewslclass', brand: '벤츠', origin: '유럽', name: 'The New SL-Class', base: 15700, res: 0.43, discPct: 10,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 15700, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 25280, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewamggt2do', brand: '벤츠', origin: '유럽', name: 'The New AMG GT 2Door Coupe', base: 14950, res: 0.43, discPct: 10,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 14950, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 28310, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewamggt4do', brand: '벤츠', origin: '유럽', name: 'The New AMG GT 4Door Coupe', base: 16070, res: 0.43, discPct: 10,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 16070, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 16400, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bztheneweqa', brand: '벤츠', origin: '유럽', name: 'The New EQA', base: 6930, res: 0.43, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6930, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7670, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bztheneweqb', brand: '벤츠', origin: '유럽', name: 'The New EQB', base: 7810, res: 0.43, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7810, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8430, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bztheneweqesuv', brand: '벤츠', origin: '유럽', name: 'The New EQE SUV', base: 10600, res: 0.43, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 10600, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 14100, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzeqe', brand: '벤츠', origin: '유럽', name: 'EQE', base: 10350, res: 0.44, discPct: 10,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 10350, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 11000, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzeqssuv', brand: '벤츠', origin: '유럽', name: 'EQS SUV', base: 16410, res: 0.43, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 16410, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 19200, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzmaybacheqssuv', brand: '벤츠', origin: '유럽', name: 'Maybach EQS SUV', base: 22950, res: 0.43, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 22950, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 23500, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bztheallnewelect2', brand: '벤츠', origin: '유럽', name: 'The All New Electric GLB', base: 6990, res: 0.42, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6990, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzglbclassfl', brand: '벤츠', origin: '유럽', name: 'GLB-Class F/L', base: 6430, res: 0.46, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6430, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7950, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzglaclassfl', brand: '벤츠', origin: '유럽', name: 'GLA-Class F/L', base: 7000, res: 0.46, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7000, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7080, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzglcwitheqtechn', brand: '벤츠', origin: '유럽', name: 'GLC with EQ Technology', base: 9000, res: 0.43, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 9000, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9480, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewgleclass', brand: '벤츠', origin: '유럽', name: 'The New GLE-Class', base: 13670, res: 0.47, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 13670, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 14080, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewglsclass', brand: '벤츠', origin: '유럽', name: 'The New GLS-Class', base: 15200, res: 0.47, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 15200, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 16120, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzeqgclass', brand: '벤츠', origin: '유럽', name: 'EQ G-Class', base: 20900, res: 0.43, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 20900, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 24400, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewgclass', brand: '벤츠', origin: '유럽', name: 'The New G-Class', base: 18900, res: 0.47, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 18900, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 30100, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bzthenewvclass', brand: '벤츠', origin: '유럽', name: 'The New V-Class', base: 12400, res: 0.45, discPct: 10,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 12400, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnew1series', brand: 'BMW', origin: '유럽', name: 'New 1 Series', base: 4900, res: 0.44, discPct: 10,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 4900, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6320, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnew2series', brand: 'BMW', origin: '유럽', name: 'New 2 Series', base: 7520, res: 0.44, discPct: 10, noRent: 1,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 7520, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 7690, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnew2series2', brand: 'BMW', origin: '유럽', name: 'New 2 Series 액티브 투어러', base: 5140, res: 0.44, discPct: 10,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 5140, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5360, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthenew2series', brand: 'BMW', origin: '유럽', name: 'The New 2 Series 그란쿠페', base: 5060, res: 0.44, discPct: 10,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 5060, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6550, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewm2', brand: 'BMW', origin: '유럽', name: 'New M2', base: 9440, res: 0.43, discPct: 10, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 9440, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 10900, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewm3', brand: 'BMW', origin: '유럽', name: 'New M3', base: 13800, res: 0.47, discPct: 10, noRent: 1,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 13800, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 15740, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnew4seriesfl', brand: 'BMW', origin: '유럽', name: 'New 4 Series F/L', base: 6920, res: 0.47, discPct: 10,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 6920, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 10160, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthem4fl', brand: 'BMW', origin: '유럽', name: 'The M4 F/L', base: 14050, res: 0.47, discPct: 10, noRent: 1,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 14050, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 14580, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewi4', brand: 'BMW', origin: '유럽', name: 'New i4', base: 7830, res: 0.43, discPct: 10,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 7830, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9360, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewm5', brand: 'BMW', origin: '유럽', name: 'New M5', base: 16950, res: 0.48, discPct: 10, noRent: 1,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 16950, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 17410, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmi5', brand: 'BMW', origin: '유럽', name: 'i5', base: 8490, res: 0.44, discPct: 10,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 8490, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 14230, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthenew7seriesf', brand: 'BMW', origin: '유럽', name: 'The New 7 Series F/L', base: 16190, res: 0.47, discPct: 10,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 16190, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 19610, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthenewi7fl', brand: 'BMW', origin: '유럽', name: 'The New i7 F/L', base: 16990, res: 0.43, discPct: 10, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 16990, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 23500, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bm8series', brand: 'BMW', origin: '유럽', name: '8 Series', base: 14810, res: 0.47, discPct: 10,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 14810, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 15800, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthenewz4', brand: 'BMW', origin: '유럽', name: 'The New Z4', base: 7760, res: 0.43, discPct: 10, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 7760, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 10090, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthenewx1', brand: 'BMW', origin: '유럽', name: 'The New X1', base: 5980, res: 0.46, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5980, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7610, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmix1', brand: 'BMW', origin: '유럽', name: 'iX1', base: 6420, res: 0.42, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6420, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7340, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewx2', brand: 'BMW', origin: '유럽', name: 'New X2', base: 7010, res: 0.46, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7010, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7850, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewix2', brand: 'BMW', origin: '유럽', name: 'New iX2', base: 6580, res: 0.43, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6580, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6780, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthenewix3', brand: 'BMW', origin: '유럽', name: 'The New iX3', base: 7990, res: 0.43, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7990, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9370, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewx5m', brand: 'BMW', origin: '유럽', name: 'New X5 M', base: 19310, res: 0.47, discPct: 10, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 19310, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewx6', brand: 'BMW', origin: '유럽', name: 'New X6', base: 12790, res: 0.47, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 12790, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 16620, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewx6m', brand: 'BMW', origin: '유럽', name: 'New X6 M', base: 19720, res: 0.47, discPct: 10, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 19720, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 20140, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewx7', brand: 'BMW', origin: '유럽', name: 'New X7', base: 15320, res: 0.47, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 15320, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 20300, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·디젤·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmthexm', brand: 'BMW', origin: '유럽', name: 'The XM', base: 22910, res: 0.47, discPct: 10, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 22910, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 26520, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bmnewix', brand: 'BMW', origin: '유럽', name: 'New iX', base: 12680, res: 0.43, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 12680, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 18090, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewa3', brand: '아우디', origin: '유럽', name: 'The New A3', base: 4530, res: 0.43, discPct: 12,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 4530, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5551, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'aurs3', brand: '아우디', origin: '유럽', name: '더 뉴 RS3', base: 8110, res: 0.46, discPct: 12, noRent: 1,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 8110, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 8911, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewa5', brand: '아우디', origin: '유럽', name: 'The New A5', base: 5990, res: 0.46, discPct: 12,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 5990, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7331, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenews5', brand: '아우디', origin: '유럽', name: 'The New S5', base: 8590, res: 0.46, discPct: 12, noRent: 1,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 8590, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 8665, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewa6etron', brand: '아우디', origin: '유럽', name: 'The New A6 e-tron', base: 11390, res: 0.43, discPct: 12,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 11390, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 11636, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewa8fl', brand: '아우디', origin: '유럽', name: 'The New A8 F/L', base: 15090, res: 0.46, discPct: 12,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 15090, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 16830, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'aus84fl', brand: '아우디', origin: '유럽', name: 'S8 4세대 F/L', base: 22490, res: 0.46, discPct: 12, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 22490, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewq3', brand: '아우디', origin: '유럽', name: 'The New Q3', base: 6190, res: 0.45, discPct: 12,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6190, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7164, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'auq4etron', brand: '아우디', origin: '유럽', name: 'Q4 e-tron', base: 6430, res: 0.42, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6430, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7600, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewq6etron', brand: '아우디', origin: '유럽', name: 'The New Q6 e-tron', base: 8272, res: 0.42, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8272, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 10767, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewsq7', brand: '아우디', origin: '유럽', name: 'The New SQ7', base: 14002, res: 0.46, discPct: 12,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 14002, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 14598, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewq8', brand: '아우디', origin: '유럽', name: 'The New Q8', base: 11812, res: 0.46, discPct: 12,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 11812, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 13713, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewrsq8', brand: '아우디', origin: '유럽', name: 'The New RS Q8', base: 19202, res: 0.46, discPct: 12, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 19202, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 19988, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'authenewetrongt', brand: '아우디', origin: '유럽', name: 'The New e-tron GT', base: 17012, res: 0.38, discPct: 12,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 17012, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 22490, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vwid4', brand: '폭스바겐', origin: '유럽', name: 'ID.4', base: 5299, res: 0.42, discPct: 9,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5299, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6041, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vwid5', brand: '폭스바겐', origin: '유럽', name: 'ID.5', base: 5299, res: 0.42, discPct: 9,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5299, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6141, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vwthenewgolf', brand: '폭스바겐', origin: '유럽', name: 'The New Golf', base: 3937, res: 0.43, discPct: 9,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 3937, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4640, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vwthenewgolfgti', brand: '폭스바겐', origin: '유럽', name: 'The New Golf GTI', base: 5175, res: 0.43, discPct: 9,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 5175, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5425, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vwthenewatlas', brand: '폭스바겐', origin: '유럽', name: 'The New Atlas', base: 6770, res: 0.46, discPct: 9,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6770, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6984, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vwthenewtouareg', brand: '폭스바겐', origin: '유럽', name: 'The New Touareg', base: 10279, res: 0.46, discPct: 9,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 10279, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 11867, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mnthenewallelect', brand: '미니', origin: '유럽', name: 'The New ALL Electric Cooper', base: 4990, res: 0.37, discPct: 7,
+      seg: '소형',
+      trims: [
+        { name: '기본 트림', price: 4990, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6150, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mnthenewcooper', brand: '미니', origin: '유럽', name: 'The New Cooper', base: 3630, res: 0.41, discPct: 7,
+      seg: '소형',
+      trims: [
+        { name: '기본 트림', price: 3630, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5710, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mnthenewconverti', brand: '미니', origin: '유럽', name: 'The New Convertible', base: 4710, res: 0.41, discPct: 7,
+      seg: '소형',
+      trims: [
+        { name: '기본 트림', price: 4710, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6010, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mnaceman', brand: '미니', origin: '유럽', name: 'Aceman', base: 4970, res: 0.39, discPct: 7,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4970, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6290, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mnthenewallelect2', brand: '미니', origin: '유럽', name: 'The New ALL Electric Countryman', base: 5670, res: 0.41, discPct: 7,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5670, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6610, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mnthenewcountrym', brand: '미니', origin: '유럽', name: 'The New Countryman 3세대', base: 4550, res: 0.45, discPct: 7,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4550, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6720, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'voes90', brand: '볼보', origin: '유럽', name: 'ES90', base: 7294, res: 0.43, discPct: 12, noRent: 1,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 7294, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 9541, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vothenews90', brand: '볼보', origin: '유럽', name: 'The New S90', base: 6530, res: 0.46, discPct: 12, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 6530, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 7390, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vos90phev22ndfl', brand: '볼보', origin: '유럽', name: 'S90 PHEV 2세대 2nd F/L', base: 9140, res: 0.46, discPct: 12, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 9140, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vothenewv60cross', brand: '볼보', origin: '유럽', name: 'The New V60 Cross Country', base: 5585, res: 0.46, discPct: 12, noRent: 1,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 5585, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 6450, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'voex30', brand: '볼보', origin: '유럽', name: 'EX30', base: 3991, res: 0.39, discPct: 12, noRent: 1,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 3991, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 4479, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'voex30crosscount', brand: '볼보', origin: '유럽', name: 'EX30 Cross Country', base: 4812, res: 0.39, discPct: 12, noRent: 1,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4812, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'voex90', brand: '볼보', origin: '유럽', name: 'EX90', base: 10477, res: 0.42, discPct: 12, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 10477, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 12320, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'vothenewxc40', brand: '볼보', origin: '유럽', name: 'The New XC40', base: 4884, res: 0.43, discPct: 12, noRent: 1,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4884, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 5610, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'voxc60phev2fl', brand: '볼보', origin: '유럽', name: 'XC60 PHEV 2세대 F/L', base: 9120, res: 0.46, discPct: 12, noRent: 1,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 9120, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'voxc90phev2fl', brand: '볼보', origin: '유럽', name: 'XC90 PHEV 2세대 F/L', base: 11620, res: 0.46, discPct: 12, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 11620, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 11720, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pspolestar4', brand: '폴스타', origin: '유럽', name: 'Polestar 4', base: 6690, res: 0.41, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6690, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8390, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pspolestar3', brand: '폴스타', origin: '유럽', name: 'Polestar 3', base: 7790, res: 0.41, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7790, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9990, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lrrangeroverevoq', brand: '랜드로버', origin: '유럽', name: 'Range Rover Evoque', base: 7480, res: 0.44, discPct: 12,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7480, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8380, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026.5년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lrallnewdiscover', brand: '랜드로버', origin: '유럽', name: 'All New Discovery', base: 9600, res: 0.45, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 9600, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 13980, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lrnewrangeroverv', brand: '랜드로버', origin: '유럽', name: 'New Range Rover Velar', base: 9300, res: 0.45, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 9300, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 13200, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026.75년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lrthenewrangerov', brand: '랜드로버', origin: '유럽', name: 'The New Range Rover Sport', base: 13317, res: 0.45, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 13317, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 28761, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lrthenewrangerov2', brand: '랜드로버', origin: '유럽', name: 'The New Range Rover', base: 23657, res: 0.45, discPct: 12, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 23657, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 38712, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lrallnewdefender', brand: '랜드로버', origin: '유럽', name: 'All New Defender', base: 11280, res: 0.45, discPct: 12,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 11280, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 24690, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·디젤 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pothenew911', brand: '포르쉐', origin: '유럽', name: 'The New 911', base: 23927, res: 0.46, discPct: 5, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 23927, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 36800, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pothenewpanamera', brand: '포르쉐', origin: '유럽', name: 'The New Panamera', base: 18340, res: 0.46, discPct: 5,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 18340, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 35060, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pocayenneelectri', brand: '포르쉐', origin: '유럽', name: 'Cayenne Electric', base: 14240, res: 0.46, discPct: 5,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 14240, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 19240, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pomacanelectric', brand: '포르쉐', origin: '유럽', name: 'Macan Electric', base: 10910, res: 0.46, discPct: 5,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 10910, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 14640, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'pothenewtaycan', brand: '포르쉐', origin: '유럽', name: 'The New Taycan', base: 12847, res: 0.42, discPct: 5,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 12847, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 29790, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'feamalfi', brand: '페라리', origin: '유럽', name: 'Amalfi', base: 38500, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 38500, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 38700, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'fe296gtbspeciale', brand: '페라리', origin: '유럽', name: '296 GTB Speciale', base: 63000, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 63000, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'fe849testarossa', brand: '페라리', origin: '유럽', name: '849 Testarossa', base: 71900, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 71900, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lbrevuelto', brand: '람보르기니', origin: '유럽', name: 'Revuelto', base: 79500, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 79500, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lbtemerario', brand: '람보르기니', origin: '유럽', name: 'Temerario', base: 47300, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 47300, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msmcpura', brand: '마세라티', origin: '유럽', name: 'MCPura', base: 33880, res: 0.40, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 33880, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 34570, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msmcpuracielo', brand: '마세라티', origin: '유럽', name: 'MCPura Cielo', base: 37700, res: 0.40, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 37700, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 38460, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msgranturismofol', brand: '마세라티', origin: '유럽', name: 'GranTurismo Folgore', base: 26620, res: 0.36, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 26620, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 27530, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msgranturismo', brand: '마세라티', origin: '유럽', name: 'GranTurismo', base: 22470, res: 0.40, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 22470, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 28740, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msgrancabriofolg', brand: '마세라티', origin: '유럽', name: 'Grancabrio Folgore', base: 28380, res: 0.36, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 28380, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 29290, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msgrancabrio', brand: '마세라티', origin: '유럽', name: 'Grancabrio', base: 24230, res: 0.40, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 24230, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 30530, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msgt2stradale', brand: '마세라티', origin: '유럽', name: 'GT2 Stradale', base: 45050, res: 0.40, discPct: 12, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 45050, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 45950, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'msgrecale', brand: '마세라티', origin: '유럽', name: 'Grecale', base: 10850, res: 0.44, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 10850, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 16870, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'mcarturaspider', brand: '맥라렌', origin: '유럽', name: 'Artura Spider', base: 35900, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 35900, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'amvantagefl', brand: '애스턴마틴', origin: '유럽', name: 'Vantage F/L', base: 26200, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 26200, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 29700, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'amdb12', brand: '애스턴마틴', origin: '유럽', name: 'DB12', base: 33000, res: 0.40, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 33000, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 38600, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'amdbxs', brand: '애스턴마틴', origin: '유럽', name: 'DBX S', base: 34400, res: 0.40, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 34400, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'amdbx707', brand: '애스턴마틴', origin: '유럽', name: 'DBX707', base: 31700, res: 0.40, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 31700, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 32500, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'loeletre', brand: '로터스', origin: '유럽', name: 'Eletre', base: 14490, res: 0.40, discPct: 10, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 14490, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 22970, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'loemeya', brand: '로터스', origin: '유럽', name: 'Emeya', base: 14490, res: 0.40, discPct: 10, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 14490, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 22970, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'peallnew3008', brand: '푸조', origin: '유럽', name: 'All New 3008', base: 4490, res: 0.45, discPct: 10,
+      seg: '준중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4490, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4990, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'peallnew5008', brand: '푸조', origin: '유럽', name: 'All New 5008', base: 5590, res: 0.46, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5590, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'penew408', brand: '푸조', origin: '유럽', name: 'New 408', base: 4326, res: 0.46, discPct: 10,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4326, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 4890, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bethenewcontinen', brand: '벤틀리', origin: '유럽', name: 'The New Continental', base: 33660, res: 0.40, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 33660, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 45100, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·전기·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'bethenewflyingsp', brand: '벤틀리', origin: '유럽', name: 'The New Flying Spur', base: 32230, res: 0.40, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 32230, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 44190, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·전기·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'benewbentayga', brand: '벤틀리', origin: '유럽', name: 'New Bentayga', base: 26350, res: 0.40,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 26350, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 38840, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'betorcal', brand: '벤틀리', origin: '유럽', name: 'Torcal', base: 33000, res: 0.40, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 33000, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2028년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rrnewghostii', brand: '롤스로이스', origin: '유럽', name: 'New Ghost II', base: 52400, res: 0.40, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 52400, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 62400, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rrphantomii', brand: '롤스로이스', origin: '유럽', name: 'Phantom II', base: 71200, res: 0.40, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 71200, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 85700, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rrspectreii', brand: '롤스로이스', origin: '유럽', name: 'Spectre II', base: 57300, res: 0.40, noRent: 1,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 57300, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 67200, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'rrcullinanseries', brand: '롤스로이스', origin: '유럽', name: 'Cullinan Series II', base: 57700, res: 0.40, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 57700, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 69400, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'typrius', brand: '토요타', origin: '일본', name: 'Prius', base: 3968, res: 0.44, discPct: 5,
+      seg: '준중형',
+      trims: [
+        { name: '기본 트림', price: 3968, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5003, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tynewcamry', brand: '토요타', origin: '일본', name: 'New Camry', base: 4775, res: 0.47, discPct: 5,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 4775, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5403, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tycrown', brand: '토요타', origin: '일본', name: 'Crown', base: 5883, res: 0.48, discPct: 5,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 5883, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6940, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tygr86', brand: '토요타', origin: '일본', name: 'GR 86', base: 4248, res: 0.43, discPct: 5, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 4248, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 5030, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tyhighlander', brand: '토요타', origin: '일본', name: 'Highlander', base: 6607, res: 0.47, discPct: 5,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6607, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 7513, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tyallnewrav4', brand: '토요타', origin: '일본', name: 'All New RAV4', base: 4990, res: 0.47, discPct: 5,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4990, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 6270, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tysienna', brand: '토요타', origin: '일본', name: 'Sienna', base: 7220, res: 0.45, discPct: 5,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 7220, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9686, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tyalphard', brand: '토요타', origin: '일본', name: 'Alphard', base: 8790, res: 0.45, discPct: 5,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 8790, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 10180, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxallnewes', brand: '렉서스', origin: '일본', name: 'All New ES', base: 7290, res: 0.48, discPct: 5,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 7290, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8080, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxallnewesev', brand: '렉서스', origin: '일본', name: 'All New ES EV', base: 7160, res: 0.44, discPct: 5,
+      seg: '중형',
+      trims: [
+        { name: '기본 트림', price: 7160, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8490, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxnewls', brand: '렉서스', origin: '일본', name: 'New LS', base: 14527, res: 0.48, discPct: 5,
+      seg: '대형',
+      trims: [
+        { name: '기본 트림', price: 14527, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 17830, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxux', brand: '렉서스', origin: '일본', name: 'UX', base: 5212, res: 0.45, discPct: 5,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 5212, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5950, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxnewgenerationn', brand: '렉서스', origin: '일본', name: 'New Generation NX', base: 6695, res: 0.45, discPct: 5,
+      seg: '소형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6695, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8343, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxnewgenerationr', brand: '렉서스', origin: '일본', name: 'New Generation RX', base: 8675, res: 0.48, discPct: 5,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8675, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 12110, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxnewrz', brand: '렉서스', origin: '일본', name: 'New RZ', base: 8240, res: 0.44, discPct: 5, noRent: 1,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8240, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxtheallnewlx', brand: '렉서스', origin: '일본', name: 'The All New LX', base: 16587, res: 0.48, discPct: 5,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 16587, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 19610, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lxlm', brand: '렉서스', origin: '일본', name: 'LM', base: 14657, res: 0.46, discPct: 5,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 14657, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 19620, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hoallnewaccord', brand: '혼다', origin: '일본', name: 'All New Accord', base: 4350, res: 0.47, discPct: 7,
+      seg: '준대형',
+      trims: [
+        { name: '기본 트림', price: 4350, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5590, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'hoallnewcrv', brand: '혼다', origin: '일본', name: 'All New CR-V', base: 4170, res: 0.46, discPct: 7,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 4170, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 5580, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'honewpilot', brand: '혼다', origin: '일본', name: 'New Pilot', base: 8020, res: 0.46, discPct: 7,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 8020, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'honewodyssey', brand: '혼다', origin: '일본', name: 'New Odyssey', base: 6290, res: 0.44, discPct: 7, noRent: 1,
+      seg: 'RV/MPV',
+      trims: [
+        { name: '기본 트림', price: 6290, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 6550, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'fdallnewmustang', brand: '포드', origin: '미국', name: 'All New Mustang', base: 6010, res: 0.41, discPct: 8, noRent: 1,
+      seg: '스포츠카',
+      trims: [
+        { name: '기본 트림', price: 6010, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 10200, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'fdbronco', brand: '포드', origin: '미국', name: 'Bronco', base: 7420, res: 0.45, discPct: 8,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7420, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9280, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'fdthenewexplorer', brand: '포드', origin: '미국', name: 'The New Explorer', base: 6200, res: 0.45, discPct: 8,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 6200, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 8990, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'fdallnewexpediti', brand: '포드', origin: '미국', name: 'All New Expedition', base: 12500, res: 0.45, discPct: 8,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 12500, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lnallnewnautilus', brand: '링컨', origin: '미국', name: 'All New Nautilus', base: 7620, res: 0.46, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7620, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 9650, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'lnallnewnavigato', brand: '링컨', origin: '미국', name: 'All New Navigator', base: 16150, res: 0.46, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 16150, stock: '재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'jethenewwrangler', brand: '지프', origin: '미국', name: 'The New Wrangler', base: 7270, res: 0.44, discPct: 12,
+      seg: '중형 SUV',
+      trims: [
+        { name: '기본 트림', price: 7270, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 10190, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린·하이브리드 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'jenewgrandcherok', brand: '지프', origin: '미국', name: 'New Grand Cherokee L', base: 11490, res: 0.44, discPct: 12, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 11490, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'jenewgladiator', brand: '지프', origin: '미국', name: 'New Gladiator', base: 8510, res: 0.42, discPct: 12, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 8510, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 8710, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'cdescaladeiq', brand: '캐딜락', origin: '미국', name: 'Escalade IQ', base: 27900, res: 0.41, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 27900, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 28900, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'cdthenewescalade', brand: '캐딜락', origin: '미국', name: 'The New Escalade', base: 16607, res: 0.45, discPct: 10,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 16607, stock: '재고 있음', loc: '' },
+        { name: '상위 트림', price: 19150, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2026년형 가솔린 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'cdvistiq', brand: '캐딜락', origin: '미국', name: 'Vistiq', base: 18170, res: 0.41, discPct: 10, noRent: 1,
+      seg: '대형 SUV',
+      trims: [
+        { name: '기본 트림', price: 18170, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
+    },
+    {
+      id: 'tscybertruck', brand: '테슬라', origin: '미국', name: 'Cybertruck', base: 14500, res: 0.36, noRent: 1,
+      seg: '화물',
+      trims: [
+        { name: '기본 트림', price: 14500, stock: '유사재고 있음', loc: '' },
+        { name: '상위 트림', price: 16000, stock: '유사재고 있음', loc: '' }
+      ],
+      options: [],
+      note: '2027년형 전기 기준입니다. 트림과 옵션은 상담 시 확정합니다.'
     }
   ];
 
@@ -2864,6 +5252,8 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
      기준값으로 두고, 차종별 잔가율(res, 48개월 금융사 최대 잔가)로 월 납입료를 보정한다.
      실제 확정 금액은 상담 시 견적서로 안내한다. */
   var RENT_RATE = { 36: 0.017444, 48: 0.016134, 60: 0.015271 };
+  var SEGS = ['전체', '국산', '유럽', '일본', '미국'];
+  var SEG_LABEL = { '전체': '전체', '국산': '국산', '유럽': '유럽', '일본': '일본', '미국': '미국' };
   var RES_REF = 0.57;                       /* 기준 잔가율: 아반떼 등 최상위 등급 48개월 */
   var RES_TERM = { 36: 0.64, 48: 0.57, 60: 0.49 };
   var DISC_M = 1.2845;                      /* 실견적 역산 할인계수(월) */
@@ -2877,6 +5267,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 
   var DEF = {
     seg: '전체',
+    brand: '',
     budget: '전체',
     product: '장기렌트',
     term: 48,
@@ -2904,7 +5295,8 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       if ([36, 48, 60].indexOf(Number(s.term)) > -1) state.term = Number(s.term);
       if (s.method === '무보증' || s.method === '선납금' || s.method === '보증금') state.method = s.method;
       if ([10, 20, 30, 40].indexOf(Number(s.rate)) > -1) state.rate = Number(s.rate);
-      if (s.seg === '전체' || s.seg === '국산' || s.seg === '수입') state.seg = s.seg;
+      if (SEGS.indexOf(s.seg) > -1) state.seg = s.seg;
+      if (typeof s.brand === 'string' && (!s.brand || MODELS.some(function (m) { return m.brand === s.brand; }))) state.brand = s.brand;
       if (typeof s.budget === 'string' && BUDGETS.some(function (b) { return b.key === s.budget; })) state.budget = s.budget;
       if (typeof s.sel === 'string' && model(s.sel)) state.sel = s.sel;
       if (s.trims && typeof s.trims === 'object') {
@@ -2974,7 +5366,16 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
   }
 
   function photo(id) {
-    return PHOTOS[id] || '';
+    if (PHOTOS[id]) return PHOTOS[id];
+    var m = model(id);
+    if (!m) return '';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300">' +
+      '<rect width="480" height="300" fill="#0F1727"/>' +
+      '<rect x="24" y="196" width="44" height="3" fill="#C8A96A"/>' +
+      '<text x="24" y="128" fill="#C8A96A" font-size="26" font-weight="800" font-family="Pretendard,sans-serif">' + esc(m.brand) + '</text>' +
+      '<text x="24" y="176" fill="#8B93A5" font-size="20" font-weight="600" font-family="Pretendard,sans-serif">' + esc(m.name) + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   function resFactor(term, res) {
@@ -2987,14 +5388,17 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     return (1 - r / n) / (1 - ref / n);
   }
 
-  function monthlyOf(priceWon, cond, res) {
+  function monthlyOf(priceWon, cond, res, pct, amt) {
     var term = RENT_RATE[cond.term] ? cond.term : 48;
-    var monthly = priceWon * RENT_RATE[term] * resFactor(term, res);
+    var price = priceWon;
+    if (amt) price = Math.max(price - amt * 10000, price * 0.55);
+    if (pct) price = price * (1 - pct / 100);
+    var monthly = price * RENT_RATE[term] * resFactor(term, res);
     if (cond.product === '리스') monthly = monthly * LEASE_FACTOR;
     if (cond.method === '선납금') {
-      monthly -= priceWon * (cond.rate / 100) * (1 / term + PREPAY_RATE);
+      monthly -= price * (cond.rate / 100) * (1 / term + PREPAY_RATE);
     } else if (cond.method === '보증금') {
-      monthly -= priceWon * (cond.rate / 100) * DEPOSIT_RATE;
+      monthly -= price * (cond.rate / 100) * DEPOSIT_RATE;
     }
     return Math.round(Math.max(monthly, 10000) / 1000) * 1000;
   }
@@ -3036,14 +5440,14 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       totalMan: totalMan,
       totalWon: priceWon,
       res: m.res,
-      monthly: monthlyOf(priceWon, state, m.res)
+      monthly: monthlyOf(priceWon, state, m.res, m.discPct, m.disc)
     };
   }
 
-  function geoMonthly(priceWon, cond, res) {
+  function geoMonthly(priceWon, cond, m) {
     return monthlyOf(priceWon, {
       product: '장기렌트', term: cond.term, method: cond.method, rate: cond.rate
-    }, res);
+    }, m.res, m.discPct, m.disc);
   }
 
   function stockTag(stock) {
@@ -3115,6 +5519,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       else if (g === 'method') on = state.method === v;
       else if (g === 'rate') on = state.method !== '무보증' && String(state.rate) === v;
       else if (g === 'seg') on = state.seg === v;
+      else if (g === 'brand') on = (state.brand || '전체') === v;
       else if (g === 'budget') on = state.budget === v;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (g === 'rate') {
@@ -3130,6 +5535,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     BUDGETS.forEach(function (b) { if (b.key === state.budget) bucket = b; });
     return MODELS.filter(function (m) {
       if (state.seg !== '전체' && m.origin !== state.seg) return false;
+      if (state.brand && m.brand !== state.brand) return false;
       var p = pick(m);
       return p.monthly > bucket.min - 1 && p.monthly <= bucket.max;
     });
@@ -3165,6 +5571,10 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
           '</span>' +
         '</label>';
     }).join('');
+
+    if (m.noRent) {
+      trimRows = '<p class="lease-only">운용리스 전용 차종입니다</p>' + trimRows;
+    }
 
     var optRows = m.options.map(function (o, i) {
       var on = p.opts.indexOf(o.name) > -1;
@@ -3204,7 +5614,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     var prevOpts = box.querySelector ? box.querySelector('.spec-opts') : null;
     var scroll = prevOpts ? prevOpts.scrollTop : 0;
     if (!state.sel) {
-      box.innerHTML = '<p class="spec-empty">차를 고르면 트림과 옵션이 여기에 열립니다. 위 추천 견적의 전체 44차종 탭에서 눌러도 됩니다.</p>';
+      box.innerHTML = '<p class="spec-empty">차를 고르면 트림과 옵션이 여기에 열립니다. 위 추천 견적의 전체 차종 탭에서 눌러도 됩니다.</p>';
       if (now) now.textContent = '차를 고르면 트림과 옵션이 여기에 열립니다';
       return;
     }
@@ -3276,7 +5686,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
   function condMonthly(c) {
     var m = model(c.id);
     if (!m) return 0;
-    return monthlyOf(m.trims[0].price * 10000, c, m.res);
+    return monthlyOf(m.trims[0].price * 10000, c, m.res, m.discPct, m.disc);
   }
 
   function dealHtml(c) {
@@ -3439,6 +5849,10 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 
   /* 고른 차량이 현재 구분·예산 필터에 걸리지 않게 맞춘다. */
   function fitFilters(m) {
+    if (m && m.noRent && state.product === '장기렌트') {
+      state.product = '리스';
+      flashCopy(m.brand + ' ' + m.name + '은(는) 운용리스 전용 차종이라 리스 기준으로 계산합니다.', 'info', 2600);
+    }
     if (state.seg !== '전체' && m.origin !== state.seg) state.seg = '전체';
     var bucket = null;
     BUDGETS.forEach(function (b) { if (b.key === state.budget) bucket = b; });
@@ -3478,14 +5892,13 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     } else {
       elList.innerHTML = list.map(cardHtml).join('');
     }
-    elCount.textContent = list.length + '대';
+    elCount.textContent = list.length + '차종';
     var elAllN = document.getElementById('tabAllN');
     if (elAllN) elAllN.textContent = String(MODELS.length);
     var domestic = MODELS.filter(function (m) { return m.origin === '국산'; }).length;
-    var imported = MODELS.length - domestic;
     var brands = {};
     MODELS.forEach(function (m) { brands[m.brand] = 1; });
-    elListSummary.textContent = Object.keys(brands).length + '개 브랜드 ' + MODELS.length + '차종 · 국산 ' + domestic + ' · 수입 ' + imported;
+    elListSummary.textContent = Object.keys(brands).length + '개 브랜드 ' + MODELS.length + '차종 · 국산 ' + domestic + ' · 수입 ' + (MODELS.length - domestic);
 
     if (focusKey) {
       var inputs = elList.querySelectorAll('[data-fkey]');
@@ -3569,7 +5982,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       var base = m.trims[0].price * 10000;
       var cells = GEO_COND.map(function (c, i) {
         return '<td><button type="button" class="geo-btn" data-geo="' + esc(m.id) + '" data-ci="' + i + '">' +
-          won(geoMonthly(base, c, m.res)) + '</button></td>';
+          won(geoMonthly(base, c, m)) + '</button></td>';
       }).join('');
       return '<tr data-geo-row="' + esc(m.id) + '">' +
         '<th scope="row">' + esc(m.name) + '<span class="geo-brand">' + esc(m.brand) + '</span></th>' +
@@ -3597,6 +6010,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       var n = 0;
       MODELS.forEach(function (m) {
         if (state.seg !== '전체' && m.origin !== state.seg) return;
+        if (state.brand && m.brand !== state.brand) return;
         var v = pick(m).monthly;
         if (v > b.min - 1 && v <= b.max) n++;
       });
@@ -3609,7 +6023,26 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     });
   }
 
+  function syncBrandFilter() {
+    var el = document.getElementById('brandFilter');
+    if (!el) return;
+    var list = [];
+    MODELS.forEach(function (m) {
+      if (state.seg !== '전체' && m.origin !== state.seg) return;
+      if (list.indexOf(m.brand) === -1) list.push(m.brand);
+    });
+    if (state.brand && list.indexOf(state.brand) === -1) state.brand = '';
+    var want = ['전체 브랜드'].concat(list).join('|') + '#' + (state.brand || '');
+    if (el.getAttribute('data-sig') === want) return;
+    el.setAttribute('data-sig', want);
+    el.innerHTML = '<option value="">전체 브랜드 (' + list.length + ')</option>' + list.map(function (b) {
+      return '<option value="' + esc(b) + '"' + (state.brand === b ? ' selected' : '') + '>' + esc(b) + '</option>';
+    }).join('');
+    if (!state.brand) el.value = '';
+  }
+
   function render() {
+    syncBrandFilter();
     renderControls();
     renderSwap();
     renderBudgetCounts();
@@ -3824,7 +6257,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
   var elSwapCur = document.getElementById('carSwapCur');
   var swapOpen = false;
 
-  /* 브랜드·차종·id로 44차종을 그 자리에서 거른다. (첫 화면 찾기와 같은 규칙) */
+  /* 브랜드·차종·id로 전체 차종을 그 자리에서 거른다. (첫 화면 찾기와 같은 규칙) */
   function swapMatches(q) {
     var key = findKey(q);
     if (!key) return MODELS.slice(0);
@@ -3973,6 +6406,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
       }
       else if (g === 'rate') { state.rate = Number(v); }
       else if (g === 'seg') { state.seg = v; }
+      else if (g === 'brand') { state.brand = v; }
       else if (g === 'budget') { state.budget = v; }
       if (state.sel && (g === 'product' || g === 'term' || g === 'method' || g === 'rate')) {
         noteCondition({ id: state.sel, product: state.product, term: state.term, method: state.method, rate: state.rate });
@@ -4817,7 +7251,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     var other = otherProduct();
     var altMonthly = monthlyOf(p.totalWon, {
       product: other, term: state.term, method: state.method, rate: state.rate
-    }, m.res);
+    }, m.res, m.discPct, m.disc);
     var diff = p.monthly - altMonthly;
     var dText = diff > 0 ? '월 ' + won(diff) + ' 저렴' : (diff < 0 ? '월 ' + won(-diff) + ' 높음' : '동일 조건');
     elSumVs.innerHTML = '' +
@@ -5281,6 +7715,15 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
   if (elRivalInput) {
     elRivalInput.addEventListener('input', renderRival);
     elRivalInput.addEventListener('change', renderRival);
+  }
+
+  var elBrandFilter = document.getElementById('brandFilter');
+  if (elBrandFilter) {
+    elBrandFilter.addEventListener('change', function () {
+      state.brand = elBrandFilter.value || '';
+      saveSession();
+      render();
+    });
   }
 
   /* ---------------- 시작 ---------------- */
