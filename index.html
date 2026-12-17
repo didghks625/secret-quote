@@ -1489,14 +1489,14 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     <!-- 심사 자가진단: 찾기 카드 안 탭이 아니라 히어로 안의 독립 카드 (2026-12-15 8차) -->
     <div class="hero-audit" id="heroAuditCard" aria-labelledby="heroAuditH">
       <div class="ha-head">
-        <p class="ha-k">CREDIT CHECK · 신용조회 기록 없음</p>
-        <h2 class="ha-h" id="heroAuditH">심사 자가진단</h2>
+        <p class="ha-k">SECRET CHECK · 신용조회 기록 없음</p>
+        <h2 class="ha-h" id="heroAuditH">최팀장이 슬쩍 귀띔하는 승인율</h2>
         <ul class="ha-points">
           <li>신용조회 0건</li>
-          <li>10초 무료 진단</li>
-          <li>저신용·법인 예외 심사 매칭</li>
+          <li>눌러야만 보여 주는 승인율</li>
+          <li>저신용·법인도 루트가 따로</li>
         </ul>
-        <p class="ha-sub">신용점수·소득·고용 형태만으로 보는 예시 승인율입니다. 신용조회 기록은 남지 않습니다.</p>
+        <p class="ha-sub">점수·소득·고용 형태만 슬쩍 알려주시면, 최팀장이 몰래 승인 가능성을 짚어 드립니다. 신용조회 기록은 남지 않습니다.</p>
       </div>
       <div class="ha-body">
         <div class="hf-panel ha-panel" id="hfPanelAudit">
@@ -1514,7 +1514,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
               </div>
             </div>
             <div class="hf-range-scale" aria-hidden="true"><span>100점</span><span>550점</span><span>1000점</span></div>
-            <p class="hf-audit-hint" id="auditScoreHint">NICE·KCB 신용점수 기준 100~1000점 · 칸에 숫자를 직접 입력해도 됩니다</p>
+            <p class="hf-audit-hint" id="auditScoreHint">NICE·KCB 신용점수 기준 100~1000점 · 대충 아는 점수를 직접 적어도 됩니다</p>
           </div>
         <div class="hf-audit-block">
           <p class="hf-range-k" id="auditIncomeK">소득 수준</p>
@@ -1538,7 +1538,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
         <button type="button" class="audit-go" data-audit-go="1">승인율 알아보기</button>
         <div class="audit-load" id="auditLoad" hidden role="status" aria-live="polite">
           <div class="audit-load-bar"><i id="auditLoadBar"></i></div>
-          <p class="audit-load-t" id="auditLoadText">신용 구간 및 소득 조건 분석 중...</p>
+          <p class="audit-load-t" id="auditLoadText">신용점수·소득 조건 살펴보는 중...</p>
         </div>
         <div class="hf-audit-res" id="auditRes" hidden>
           <p class="audit-disc">예시 안내용 참고 시뮬레이션 · 실제 승인 여부는 기대출·연체 이력·차종에 따라 달라지며 신용조회 기록은 남지 않습니다.</p>
@@ -4519,16 +4519,16 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
 
   /* 1~1000점을 10개 구간으로 촘촘히 나눈 구간별 코멘트. 점수가 높은 구간은 확신 있는 톤으로. */
   var AUDIT_BANDS = [
-    { min: 950, tip: '최상위 우량 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증·최저금리 우대 조건을 바로 노려볼 수 있으니 원하는 트림과 옵션으로 견적을 마무리해 보세요.' },
-    { min: 900, tip: '매우 좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 주요 캐피탈 대부분이 우대 심사를 열어 두는 구간이라 초기비용을 낮춰도 조건이 잘 나옵니다.' },
+    { min: 950, tip: '와, 이 정도면 최상위 우량 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증·최저금리 우대를 바로 노려볼 수 있으니, 마음에 드는 트림과 옵션으로 견적을 마무리해 보세요.' },
+    { min: 900, tip: '매우 좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 주요 캐피탈 대부분이 우대 심사 문을 활짝 열어 두는 구간이라 초기비용을 낮춰도 조건이 잘 나옵니다.' },
     { min: 800, tip: '좋은 신용 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 무보증으로도 승인 기대가 충분하니 선납금 없이 월 납입료를 낮춰보세요.' },
-    { min: 700, tip: '우대 심사 구간에 들어왔습니다. 좋습니다! 이대로 진행까지 가보시죠! 보증금 없이도 주요 캐피탈 승인 기대가 높고, 잔가 우대 조건을 받아볼 수 있습니다.' },
+    { min: 700, tip: '우대 심사 구간에 들어왔습니다. 좋습니다! 이대로 진행까지 가보시죠! 보증금 없이도 주요 캐피탈 승인 기대가 높고, 잔가 우대 조건까지 받아볼 수 있습니다.' },
     { min: 600, tip: '안정적인 승인 구간입니다. 좋습니다! 이대로 진행까지 가보시죠! 소득 증빙만 갖춰지면 무보증과 보증금 조합 중 유리한 쪽을 골라 잡을 수 있습니다.' },
-    { min: 500, tip: '승인 가능선에 들어선 구간입니다. 재직·소득 확인이 되면 진행 가능성이 충분하니, 보증금 10~20%를 얹으면 조건이 한 단계 안정됩니다. 지금 조건으로 심사 상담을 받아보세요.' },
-    { min: 400, tip: '조건 설계가 필요한 구간입니다. 소득 증빙을 탄탄히 챙기고 보증금 20~30%를 준비하면 탄력 심사로 승인 문을 열 수 있습니다. 혼자 포기하지 말고 상담으로 루트를 찾아보세요.' },
-    { min: 300, tip: '보완이 필요한 구간입니다. 보증금 비중을 높이거나 카드·통신비 납부 이력을 3~6개월 쌓아 신용점수를 올려 보세요. 저신용 예외 심사 창구도 함께 살펴드립니다.' },
-    { min: 200, tip: '쉽지 않은 구간이지만 방법은 있습니다. 보증금 30% 이상과 소득 증빙을 갖춰 탄력 심사 제휴사를 노려보세요. 차종을 조금 낮추면 승인 확률이 올라갑니다.' },
-    { min: 0, tip: '많이 막막하셨을 텐데 혼자 고민하지 마세요. 신용 회복과 함께 보증금·공동명의·제휴 심사까지 현실적인 대안을 설계해 드립니다. 1:1 비공개 상담으로 먼저 확인해 보세요.' }
+    { min: 500, tip: '승인 가능선에 딱 걸친 구간입니다. 재직·소득 확인만 되면 충분히 해볼 만하니, 보증금 10~20%를 살짝 얹으면 조건이 한 단계 안정됩니다. 지금 조건으로 슬쩍 상담받아 보세요.' },
+    { min: 400, tip: '조건 설계 한 번이면 달라지는 구간입니다. 소득 증빙을 탄탄히 챙기고 보증금 20~30%를 준비하면 탄력 심사로 승인 문을 열 수 있습니다. 혼자 접지 말고 상담으로 루트를 찾아보세요.' },
+    { min: 300, tip: '조금만 보완하면 되는 구간입니다. 보증금 비중을 높이거나 카드·통신비 납부 이력을 3~6개월 쌓아 신용점수를 올려 보세요. 저신용 예외 심사 창구도 함께 살펴드립니다.' },
+    { min: 200, tip: '쉽지 않은 구간이지만 길은 있습니다. 보증금 30% 이상과 소득 증빙을 갖춰 탄력 심사 제휴사를 노려보세요. 차종을 조금 낮추면 승인 확률이 쑥 올라갑니다.' },
+    { min: 0, tip: '많이 막막하셨을 텐데 혼자 고민하지 마세요. 신용 회복과 함께 보증금·공동명의·제휴 심사까지 현실적인 대안을 설계해 드립니다. 1:1 비공개 상담으로 먼저 슬쩍 확인해 보세요.' }
   ];
 
   function auditTip(score) {
@@ -4721,7 +4721,7 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     if (elAuditRes && !elAuditRes.hidden) renderAudit();
   }
 
-  /* 버튼을 누르면 2.4초 동안 분석 연출을 보여 준 뒤 결과를 연다. */
+  /* 버튼을 누르면 약 6.5초 동안 단계별 문구와 프로그레스 바로 기대감을 올린 뒤 결과를 연다. */
   var auditTimers = [];
   function startAuditGo() {
     touchAudit();
@@ -4734,11 +4734,13 @@ details.check[open] > summary::after,details.faq-item[open] > summary::after{bac
     if (elAuditRes) elAuditRes.hidden = true;
     elLoad.hidden = false;
     if (elBar) elBar.style.width = '0%';
-    if (elTxt) elTxt.textContent = '신용 구간 및 소득 조건 분석 중...';
-    auditTimers.push(setTimeout(function () { if (elBar) elBar.style.width = '34%'; }, 60));
-    auditTimers.push(setTimeout(function () { if (elTxt) elTxt.textContent = '금융사별 심사 기준 대조 중...'; if (elBar) elBar.style.width = '68%'; }, 820));
-    auditTimers.push(setTimeout(function () { if (elTxt) elTxt.textContent = '예상 승인율 산출 완료'; if (elBar) elBar.style.width = '100%'; }, 1800));
-    auditTimers.push(setTimeout(function () { elLoad.hidden = true; renderAudit(); }, 2400));
+    if (elTxt) elTxt.textContent = '신용점수·소득 조건 살펴보는 중...';
+    auditTimers.push(setTimeout(function () { if (elBar) elBar.style.width = '18%'; }, 60));
+    auditTimers.push(setTimeout(function () { if (elTxt) elTxt.textContent = '금융사별 승인 라인 대조 중...'; if (elBar) elBar.style.width = '44%'; }, 1600));
+    auditTimers.push(setTimeout(function () { if (elTxt) elTxt.textContent = '최팀장 시크릿 판정 정리 중...'; if (elBar) elBar.style.width = '68%'; }, 3200));
+    auditTimers.push(setTimeout(function () { if (elTxt) elTxt.textContent = '마지막 확인, 거의 다 됐습니다...'; if (elBar) elBar.style.width = '88%'; }, 4800));
+    auditTimers.push(setTimeout(function () { if (elBar) elBar.style.width = '100%'; }, 5700));
+    auditTimers.push(setTimeout(function () { elLoad.hidden = true; renderAudit(); }, 6500));
   }
 
   /* 예상 승인율은 누를 때만 계산해 보여 준다. 결과·확률은 모두 예시 안내용이다. */
